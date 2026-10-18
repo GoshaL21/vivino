@@ -1,0 +1,20 @@
+{
+  "name": "documents",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "discover": "bun discover-ids.js",
+    "scrape": "bun scraper.js",
+    "smoke": "bun scraper.js --smoke"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "playwright": "^1.64.1"
+  }
+}
