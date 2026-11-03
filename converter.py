@@ -21,7 +21,6 @@ def flatten_reviews(input_path: Path, output_path: Path) -> int:
                 print(f"Skipped line {line_num}: invalid JSON ({e})")
                 continue
 
-            # Pola wina bez listy recenzji
             wine_info = {
                 key: value
                 for key, value in wine.items()
