@@ -4,6 +4,8 @@
 ._*
 
 node_modules/
+.venv/
+__pycache__/
 .bun/
 
 # Logs

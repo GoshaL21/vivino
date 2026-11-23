@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -42,5 +43,11 @@ def flatten_reviews(input_path: Path, output_path: Path) -> int:
 
 
 if __name__ == "__main__":
-    n = flatten_reviews(INPUT_FILE, OUTPUT_FILE)
-    print(f"Done. Saved {n} reviews to file: {OUTPUT_FILE}")
+    parser = argparse.ArgumentParser(description="Flatten nested wine reviews into JSONL records.")
+    parser.add_argument("--input", type=Path, default=INPUT_FILE)
+    parser.add_argument("--output", type=Path, default=OUTPUT_FILE)
+    args = parser.parse_args()
+    if args.input.resolve() == args.output.resolve():
+        parser.error("Input and output must be different files.")
+    n = flatten_reviews(args.input, args.output)
+    print(f"Done. Saved {n} reviews to file: {args.output}")
