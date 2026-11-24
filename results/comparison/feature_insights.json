@@ -1,0 +1,513 @@
+{
+  "classification": {
+    "low": {
+      "positive": [
+        {
+          "feature": "word__no",
+          "coefficient": 5.292630195617676
+        },
+        {
+          "feature": "word__not",
+          "coefficient": 3.8712379932403564
+        },
+        {
+          "feature": "word__disappointing",
+          "coefficient": 3.6838133335113525
+        },
+        {
+          "feature": "word__nothing",
+          "coefficient": 2.9629430770874023
+        },
+        {
+          "feature": "word__flat",
+          "coefficient": 2.685089111328125
+        },
+        {
+          "feature": "word__sour",
+          "coefficient": 2.6306779384613037
+        },
+        {
+          "feature": "word__weak",
+          "coefficient": 2.457365036010742
+        },
+        {
+          "feature": "word__unpleasant",
+          "coefficient": 2.399446487426758
+        },
+        {
+          "feature": "word__worst",
+          "coefficient": 2.331636667251587
+        },
+        {
+          "feature": "word__very sweet",
+          "coefficient": 2.2380824089050293
+        },
+        {
+          "feature": "word__down",
+          "coefficient": 2.1245830059051514
+        },
+        {
+          "feature": "word__was",
+          "coefficient": 2.11722469329834
+        },
+        {
+          "feature": "word__unfortunately",
+          "coefficient": 2.103513240814209
+        },
+        {
+          "feature": "word__unbalanced",
+          "coefficient": 2.026888847351074
+        },
+        {
+          "feature": "word__rubber",
+          "coefficient": 2.006685733795166
+        }
+      ],
+      "negative": [
+        {
+          "feature": "word__not too",
+          "coefficient": -4.844172477722168
+        },
+        {
+          "feature": "word__nice",
+          "coefficient": -4.430446624755859
+        },
+        {
+          "feature": "word__good",
+          "coefficient": -3.923051595687866
+        },
+        {
+          "feature": "word__great",
+          "coefficient": -3.1907622814178467
+        },
+        {
+          "feature": "word__well",
+          "coefficient": -2.843806266784668
+        },
+        {
+          "feature": "word__smooth",
+          "coefficient": -2.7703189849853516
+        },
+        {
+          "feature": "word__balanced",
+          "coefficient": -2.746277093887329
+        },
+        {
+          "feature": "word__oak",
+          "coefficient": -2.527381420135498
+        },
+        {
+          "feature": "word__full",
+          "coefficient": -2.397552251815796
+        },
+        {
+          "feature": "word__and",
+          "coefficient": -2.3406765460968018
+        },
+        {
+          "feature": "word__chocolate",
+          "coefficient": -2.2902719974517822
+        },
+        {
+          "feature": "word__cherry",
+          "coefficient": -2.105215311050415
+        },
+        {
+          "feature": "word__delicious",
+          "coefficient": -2.076920747756958
+        },
+        {
+          "feature": "word__black",
+          "coefficient": -2.0560190677642822
+        },
+        {
+          "feature": "word__with",
+          "coefficient": -1.9603092670440674
+        }
+      ]
+    },
+    "medium": {
+      "positive": [
+        {
+          "feature": "word__for my",
+          "coefficient": 2.1841320991516113
+        },
+        {
+          "feature": "word__not my",
+          "coefficient": 2.0634148120880127
+        },
+        {
+          "feature": "word__ok",
+          "coefficient": 2.0247437953948975
+        },
+        {
+          "feature": "word__simple",
+          "coefficient": 2.005230665206909
+        },
+        {
+          "feature": "word__decent",
+          "coefficient": 1.9559296369552612
+        },
+        {
+          "feature": "word__nice",
+          "coefficient": 1.9342527389526367
+        },
+        {
+          "feature": "word__but",
+          "coefficient": 1.9204564094543457
+        },
+        {
+          "feature": "word__good",
+          "coefficient": 1.7960827350616455
+        },
+        {
+          "feature": "word__my taste",
+          "coefficient": 1.752451777458191
+        },
+        {
+          "feature": "word__wine but",
+          "coefficient": 1.7126787900924683
+        },
+        {
+          "feature": "char__ 3.",
+          "coefficient": 1.6861292123794556
+        },
+        {
+          "feature": "word__though",
+          "coefficient": 1.5835093259811401
+        },
+        {
+          "feature": "word__not bad",
+          "coefficient": 1.5592424869537354
+        },
+        {
+          "feature": "word__nice but",
+          "coefficient": 1.5347181558609009
+        },
+        {
+          "feature": "word__style",
+          "coefficient": 1.477958083152771
+        }
+      ],
+      "negative": [
+        {
+          "feature": "word__delicious",
+          "coefficient": -2.716540575027466
+        },
+        {
+          "feature": "word__amazing",
+          "coefficient": -2.6728971004486084
+        },
+        {
+          "feature": "word__very good",
+          "coefficient": -2.5433907508850098
+        },
+        {
+          "feature": "word__perfect",
+          "coefficient": -2.2164981365203857
+        },
+        {
+          "feature": "word__wonderful",
+          "coefficient": -2.127432107925415
+        },
+        {
+          "feature": "word__long",
+          "coefficient": -2.110743999481201
+        },
+        {
+          "feature": "word__excellent",
+          "coefficient": -1.9951552152633667
+        },
+        {
+          "feature": "word__not too",
+          "coefficient": -1.9674673080444336
+        },
+        {
+          "feature": "word__fantastic",
+          "coefficient": -1.8862086534500122
+        },
+        {
+          "feature": "word__beautiful",
+          "coefficient": -1.8022843599319458
+        },
+        {
+          "feature": "word__no",
+          "coefficient": -1.7904809713363647
+        },
+        {
+          "feature": "word__wow",
+          "coefficient": -1.6680101156234741
+        },
+        {
+          "feature": "word__best",
+          "coefficient": -1.6659443378448486
+        },
+        {
+          "feature": "word__top",
+          "coefficient": -1.5678149461746216
+        },
+        {
+          "feature": "word__one of",
+          "coefficient": -1.5438672304153442
+        }
+      ]
+    },
+    "high": {
+      "positive": [
+        {
+          "feature": "word__not too",
+          "coefficient": 6.811634063720703
+        },
+        {
+          "feature": "word__delicious",
+          "coefficient": 4.793461322784424
+        },
+        {
+          "feature": "word__great",
+          "coefficient": 4.590729713439941
+        },
+        {
+          "feature": "word__very good",
+          "coefficient": 4.178810119628906
+        },
+        {
+          "feature": "word__perfect",
+          "coefficient": 3.9465277194976807
+        },
+        {
+          "feature": "word__amazing",
+          "coefficient": 3.764150381088257
+        },
+        {
+          "feature": "word__excellent",
+          "coefficient": 3.699398994445801
+        },
+        {
+          "feature": "word__lovely",
+          "coefficient": 3.1407887935638428
+        },
+        {
+          "feature": "word__very nice",
+          "coefficient": 3.117671012878418
+        },
+        {
+          "feature": "word__long",
+          "coefficient": 3.045715570449829
+        },
+        {
+          "feature": "word__fantastic",
+          "coefficient": 2.9239611625671387
+        },
+        {
+          "feature": "word__wonderful",
+          "coefficient": 2.8218796253204346
+        },
+        {
+          "feature": "word__beautiful",
+          "coefficient": 2.81177020072937
+        },
+        {
+          "feature": "word__complex",
+          "coefficient": 2.630810499191284
+        },
+        {
+          "feature": "word__love",
+          "coefficient": 2.5280230045318604
+        }
+      ],
+      "negative": [
+        {
+          "feature": "word__not",
+          "coefficient": -4.74029016494751
+        },
+        {
+          "feature": "word__not my",
+          "coefficient": -4.048763751983643
+        },
+        {
+          "feature": "word__ok",
+          "coefficient": -3.5863699913024902
+        },
+        {
+          "feature": "word__no",
+          "coefficient": -3.5021536350250244
+        },
+        {
+          "feature": "word__nothing",
+          "coefficient": -3.4187188148498535
+        },
+        {
+          "feature": "word__lacks",
+          "coefficient": -2.8097281455993652
+        },
+        {
+          "feature": "word__bad",
+          "coefficient": -2.7089762687683105
+        },
+        {
+          "feature": "word__simple",
+          "coefficient": -2.6942625045776367
+        },
+        {
+          "feature": "word__very sweet",
+          "coefficient": -2.6492152214050293
+        },
+        {
+          "feature": "word__short",
+          "coefficient": -2.6223151683807373
+        },
+        {
+          "feature": "word__disappointing",
+          "coefficient": -2.5039408206939697
+        },
+        {
+          "feature": "word__for me",
+          "coefficient": -2.4291951656341553
+        },
+        {
+          "feature": "word__not very",
+          "coefficient": -2.3635013103485107
+        },
+        {
+          "feature": "word__unbalanced",
+          "coefficient": -2.2328708171844482
+        },
+        {
+          "feature": "word__flat",
+          "coefficient": -2.177727460861206
+        }
+      ]
+    }
+  },
+  "regression": {
+    "rating": {
+      "positive": [
+        {
+          "feature": "word__not too",
+          "coefficient": 0.8356929607600787
+        },
+        {
+          "feature": "word__amazing",
+          "coefficient": 0.6651626136044914
+        },
+        {
+          "feature": "word__best",
+          "coefficient": 0.6412532709241513
+        },
+        {
+          "feature": "word__wow",
+          "coefficient": 0.6357625404829816
+        },
+        {
+          "feature": "word__outstanding",
+          "coefficient": 0.5856574146203718
+        },
+        {
+          "feature": "word__ever",
+          "coefficient": 0.5524494109586763
+        },
+        {
+          "feature": "word__fantastic",
+          "coefficient": 0.5397931931382851
+        },
+        {
+          "feature": "word__perfect",
+          "coefficient": 0.5360774280259104
+        },
+        {
+          "feature": "word__best wine",
+          "coefficient": 0.5299197206734916
+        },
+        {
+          "feature": "word__superb",
+          "coefficient": 0.5237364182661132
+        },
+        {
+          "feature": "word__love this",
+          "coefficient": 0.503200999946119
+        },
+        {
+          "feature": "word__exceptional",
+          "coefficient": 0.45872156682340764
+        },
+        {
+          "feature": "word__incredible",
+          "coefficient": 0.4417194761554525
+        },
+        {
+          "feature": "word__93",
+          "coefficient": 0.42038159542845505
+        },
+        {
+          "feature": "word__best white",
+          "coefficient": 0.4115326625527031
+        }
+      ],
+      "negative": [
+        {
+          "feature": "word__not my",
+          "coefficient": -1.0916143788247328
+        },
+        {
+          "feature": "char__ 3.",
+          "coefficient": -0.6301869666372404
+        },
+        {
+          "feature": "word__ok",
+          "coefficient": -0.6070535341003048
+        },
+        {
+          "feature": "word__disappointing",
+          "coefficient": -0.5736134523550293
+        },
+        {
+          "feature": "word__lacks",
+          "coefficient": -0.5617186214665443
+        },
+        {
+          "feature": "word__unbalanced",
+          "coefficient": -0.5014611908845038
+        },
+        {
+          "feature": "word__simple",
+          "coefficient": -0.49573476241704384
+        },
+        {
+          "feature": "word__not",
+          "coefficient": -0.47926072143891424
+        },
+        {
+          "feature": "word__nothing",
+          "coefficient": -0.447544379758478
+        },
+        {
+          "feature": "word__bad",
+          "coefficient": -0.4273243728652245
+        },
+        {
+          "feature": "word__for my",
+          "coefficient": -0.42434171021538875
+        },
+        {
+          "feature": "word__way too",
+          "coefficient": -0.4012799829455814
+        },
+        {
+          "feature": "word__too",
+          "coefficient": -0.3710970213993352
+        },
+        {
+          "feature": "word__lacking",
+          "coefficient": -0.36367273432847885
+        },
+        {
+          "feature": "word__my thing",
+          "coefficient": -0.3534809107936833
+        }
+      ]
+    }
+  },
+  "balanced_regression": {
+    "note": "Latent semantic features or non-linear coefficients; use development error examples for inspection."
+  }
+}

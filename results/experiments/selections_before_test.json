@@ -1,0 +1,7 @@
+{
+  "best_classification": "logreg_char_soft",
+  "best_regression": "ridge_word_char_p0.0",
+  "best_balanced_regression": "ridge_prepared_p1.0",
+  "baseline_classification": "baseline_logreg_stats",
+  "baseline_regression": "baseline_ridge"
+}

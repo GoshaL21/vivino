@@ -1,0 +1,7 @@
+{
+  "best_classification": "baseline_logreg_stats",
+  "best_regression": "svr_word_char_C0.1",
+  "best_balanced_regression": "semantic_boost_balanced",
+  "baseline_classification": "baseline_logreg_stats",
+  "baseline_regression": "baseline_ridge"
+}

@@ -1,0 +1,7 @@
+{
+  "best_classification": "baseline_logreg_stats",
+  "best_regression": "baseline_ridge",
+  "best_balanced_regression": "semantic_ridge_weighted_p1.0",
+  "baseline_classification": "baseline_logreg_stats",
+  "baseline_regression": "baseline_ridge"
+}

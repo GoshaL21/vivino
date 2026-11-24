@@ -30,3 +30,13 @@ yarn-error.log*
 *.swp
 *.swo
 *~
+
+# Reproducible training artifacts; retain the small CSV and JSON reports.
+results/**/models/
+results/**/split_assignments.jsonl
+results/**/test_predictions.jsonl
+results/**/oof_predictions.jsonl
+results/**/cv_assignments.jsonl
+results/**/cv_progress.json
+results/**/embedding_cache/
+artifacts/

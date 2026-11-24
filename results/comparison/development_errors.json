@@ -1,0 +1,746 @@
+{
+  "classification": {
+    "low": [
+      {
+        "source_line": 626,
+        "wine_id": 2276190,
+        "review_rating": 2.5,
+        "prediction": 2.0,
+        "review_text": "Dry with a light fruit background. Tannin finish.",
+        "error": 2.0
+      },
+      {
+        "source_line": 637,
+        "wine_id": 2276190,
+        "review_rating": 2.5,
+        "prediction": 2.0,
+        "review_text": "Nice wine, fruity, medium body or even more to light. 13% I expect more out of it. Won bronze in Paris wine faire. I guess the competition there wasn\u2019t so tough.",
+        "error": 2.0
+      },
+      {
+        "source_line": 652,
+        "wine_id": 2276190,
+        "review_rating": 2.0,
+        "prediction": 2.0,
+        "review_text": "a chateau Bordeaux. soft tannins (perhaps too soft considering, but it is 80% merlot). bottle mentions aging until 2015 however I felt maybe it should've been opened sooner. but also, could be that since I purchased at a small market, wine wasn't properly stored. mild black cherry notes. all around good value at $10.",
+        "error": 2.0
+      },
+      {
+        "source_line": 1729,
+        "wine_id": 6331780,
+        "review_rating": 2.0,
+        "prediction": 2.0,
+        "review_text": "Super sweet, taste more like a lower dollar California cab. Terrible value for $32, wouldn't pay more than $9.99 for it",
+        "error": 2.0
+      },
+      {
+        "source_line": 1806,
+        "wine_id": 3772025,
+        "review_rating": 2.5,
+        "prediction": 2.0,
+        "review_text": "Bold and dry, lots of flavour. Very intense",
+        "error": 2.0
+      },
+      {
+        "source_line": 3072,
+        "wine_id": 7172148,
+        "review_rating": 2.9,
+        "prediction": 2.0,
+        "review_text": "Tastin' France 2025. Slight coconut.",
+        "error": 2.0
+      },
+      {
+        "source_line": 3113,
+        "wine_id": 1147593,
+        "review_rating": 2.5,
+        "prediction": 2.0,
+        "review_text": "Not too w exiting. Like a cheap savignon blanc from New Zealand",
+        "error": 2.0
+      },
+      {
+        "source_line": 3472,
+        "wine_id": 11584583,
+        "review_rating": 2.3,
+        "prediction": 2.0,
+        "review_text": "this is a wonderful, textbook example that you need to learn how to read the label before committing to purchase. Just like in life - if someone says he got the best of the best the country has to offer and priced it cheap - that has to get that monkey in your head REALLY hard on cymbals. If all you hear is silence - drink water, maybe that monkey is dehydrated. undisclosed sweet cardboard blend from verona. direction -> mulled wine or pan deglazing. n/p: cherry plum sweet cardboard. med- acidit",
+        "error": 2.0
+      },
+      {
+        "source_line": 3517,
+        "wine_id": 1926640,
+        "review_rating": 1.0,
+        "prediction": 2.0,
+        "review_text": "Soft and slight interesting palate.",
+        "error": 2.0
+      },
+      {
+        "source_line": 3631,
+        "wine_id": 7402491,
+        "review_rating": 1.0,
+        "prediction": 2.0,
+        "review_text": "Crocetta wine from Golvet, Berlin. Like a sherry. Too sweet!",
+        "error": 2.0
+      }
+    ],
+    "medium": [
+      {
+        "source_line": 15,
+        "wine_id": 2061563,
+        "review_rating": 3.5,
+        "prediction": 0.0,
+        "review_text": "Unfortunately two bottles have tasted oxidized and with a brownish colour. Bad luck that I have 10 bottles left.",
+        "error": 1.0
+      },
+      {
+        "source_line": 264,
+        "wine_id": 9316902,
+        "review_rating": 3.7,
+        "prediction": 2.0,
+        "review_text": "Taste the Difference Roadshow. Sangiovese and Merlot. Rich. Blue and black fruit. Hints of nail polish.",
+        "error": 1.0
+      },
+      {
+        "source_line": 269,
+        "wine_id": 9316902,
+        "review_rating": 3.7,
+        "prediction": 2.0,
+        "review_text": "Very rich and full bodied, plum and cherries #JSGWI",
+        "error": 1.0
+      },
+      {
+        "source_line": 279,
+        "wine_id": 9316902,
+        "review_rating": 3.9,
+        "prediction": 2.0,
+        "review_text": "blackcurrant aronia sour cherry veery fruity - black and red berries, I find it not very well balanced but heavy on this fruity acidic flavours. still, some of my friends lovev this",
+        "error": 1.0
+      },
+      {
+        "source_line": 287,
+        "wine_id": 9316902,
+        "review_rating": 3.4,
+        "prediction": 2.0,
+        "review_text": "This wine should have all what it takes to succeed\u2014the trio of Cabernet Sauvignon, Sangiovese, and Merlot is almost certainly a recipe for success. Somehow, the result is not quite perfectly balanced. Not a favorite, at least not now. We'll open the next sample in a year.",
+        "error": 1.0
+      },
+      {
+        "source_line": 289,
+        "wine_id": 9316902,
+        "review_rating": 3.9,
+        "prediction": 2.0,
+        "review_text": "This is a WOW wine.",
+        "error": 1.0
+      },
+      {
+        "source_line": 493,
+        "wine_id": 5032035,
+        "review_rating": 3.5,
+        "prediction": 2.0,
+        "review_text": "Lovely blend, dark fruits and pepper, oak and vanilla",
+        "error": 1.0
+      },
+      {
+        "source_line": 542,
+        "wine_id": 5032035,
+        "review_rating": 3.5,
+        "prediction": 0.0,
+        "review_text": "A disappointing evolution. This wine used to have a medjool date aroma, but now it is more raisin and very jammy. Most likely either the merlot or cabernet, perhaps both, was way overripe.",
+        "error": 1.0
+      },
+      {
+        "source_line": 551,
+        "wine_id": 5032035,
+        "review_rating": 3.9,
+        "prediction": 2.0,
+        "review_text": "Complex Bordeaux-style wine, better the second day after opening the bottle, nose dominated by oak, fig and ripe plum, then chocolate, tobacco, blackcurrant and spices, medium plus acidity, well integrated alcohol, found it a little flat on the palate...good wine, probably at it's peak",
+        "error": 1.0
+      },
+      {
+        "source_line": 554,
+        "wine_id": 5032035,
+        "review_rating": 3.0,
+        "prediction": 0.0,
+        "review_text": "Definitely not my match... taste like vinegar mixed with berries... to much acidity and not anough longevity to sustain the aftertaste....",
+        "error": 1.0
+      }
+    ],
+    "high": [
+      {
+        "source_line": 2463,
+        "wine_id": 1718219,
+        "review_rating": 4.0,
+        "prediction": 0.0,
+        "review_text": "Great wine, a bit weak on taste.",
+        "error": 2.0
+      },
+      {
+        "source_line": 2865,
+        "wine_id": 2063511,
+        "review_rating": 5.0,
+        "prediction": 0.0,
+        "review_text": "15% alcohol, slightly fruity on the nose, initial aromas do not do the taste justice. Not dry as advertised, no \u2018kick,\u2019 special grapes derive from Demir Kappia in south central Macedonia\u2019s wine region.",
+        "error": 2.0
+      },
+      {
+        "source_line": 3632,
+        "wine_id": 6991119,
+        "review_rating": 4.7,
+        "prediction": 0.0,
+        "review_text": "Fruity and not too sweet for a dessert",
+        "error": 2.0
+      },
+      {
+        "source_line": 6796,
+        "wine_id": 1221332,
+        "review_rating": 4.0,
+        "prediction": 0.0,
+        "review_text": "Pretty sour, not dry at all Apple seems to be correct",
+        "error": 2.0
+      },
+      {
+        "source_line": 8125,
+        "wine_id": 8754616,
+        "review_rating": 5.0,
+        "prediction": 0.0,
+        "review_text": "Ordered 3 more bottles after tasting it, no more needs to be said.",
+        "error": 2.0
+      },
+      {
+        "source_line": 8151,
+        "wine_id": 8754616,
+        "review_rating": 4.2,
+        "prediction": 0.0,
+        "review_text": "Very dry Cider esque Slight fizz",
+        "error": 2.0
+      },
+      {
+        "source_line": 9271,
+        "wine_id": 1172215,
+        "review_rating": 4.5,
+        "prediction": 0.0,
+        "review_text": "Gardenic smell with floral, spring and agave nectar scents. On the palate, stonefruits. Peach and apricot. Low acid...somewhat of a beer-like taste?? Sweet and supple, but not like your cheap moscato, but rather a quality honey.",
+        "error": 2.0
+      },
+      {
+        "source_line": 9724,
+        "wine_id": 1172902,
+        "review_rating": 4.3,
+        "prediction": 0.0,
+        "review_text": "Sweet and sophisticated. Sippers not gulpers",
+        "error": 2.0
+      },
+      {
+        "source_line": 11772,
+        "wine_id": 1173789,
+        "review_rating": 4.2,
+        "prediction": 0.0,
+        "review_text": "Eye: too dark in the restaurant to see.... Nose: soy milk. Sweet. Good. Mouth: candy entrance and tipical sour finale. Not bas at all",
+        "error": 2.0
+      },
+      {
+        "source_line": 12100,
+        "wine_id": 1969361,
+        "review_rating": 4.0,
+        "prediction": 0.0,
+        "review_text": "Too sweet as for me. But very soft taste.",
+        "error": 2.0
+      }
+    ]
+  },
+  "regression": {
+    "low": [
+      {
+        "source_line": 22544,
+        "wine_id": 5855531,
+        "review_rating": 1.0,
+        "prediction": 4.319924626623788,
+        "review_text": "This is a white wine!!!",
+        "error": 3.319924626623788
+      },
+      {
+        "source_line": 70201,
+        "wine_id": 1400045,
+        "review_rating": 1.0,
+        "prediction": 4.155494691719178,
+        "review_text": "The worst wine which I ever tried",
+        "error": 3.155494691719178
+      },
+      {
+        "source_line": 47195,
+        "wine_id": 3652602,
+        "review_rating": 1.0,
+        "prediction": 4.079262077625637,
+        "review_text": "So acidic I suffered major acid reflux the entire night. I could tell by one sip in, but gave it longer to breathe just in case it improved. Second sip was the last. Just no.",
+        "error": 3.0792620776256374
+      },
+      {
+        "source_line": 12027,
+        "wine_id": 1163267,
+        "review_rating": 1.0,
+        "prediction": 4.075174348149257,
+        "review_text": "The Vivino community never ceases to amaze... this afternoon I opened my doors to host the affable Alex Gunz and Paul Robles. New friendships we born. The theme was Noughties Whites and Nineties Reds. The line-up was... - 16 Herrenberg Honigsacke Glera - 01 Musar Blanc - 07 Querbach Edition Riesling - 05 Heredia Tondonia Blanco - 90 La Nerthe - 96 Delas Les Bressards Hermitage - 96 Torres Mas la Plana - 86 Tronquoy-Lalande Afternoon drinking is the best!",
+        "error": 3.0751743481492566
+      },
+      {
+        "source_line": 30798,
+        "wine_id": 1481437,
+        "review_rating": 1.0,
+        "prediction": 4.069994783454739,
+        "review_text": "A PITY! Brown wine, oxidation at its worst. I have to buy some new on my next trip.",
+        "error": 3.0699947834547388
+      },
+      {
+        "source_line": 60802,
+        "wine_id": 9670176,
+        "review_rating": 1.0,
+        "prediction": 4.064595313560065,
+        "review_text": "1990 Thb La casta Nostra Bangkok Too earthy and soil smell 2 Steps Taste complex Leather / Nothing taste and then tannin",
+        "error": 3.0645953135600648
+      },
+      {
+        "source_line": 71119,
+        "wine_id": 86265,
+        "review_rating": 1.0,
+        "prediction": 4.048146950621298,
+        "review_text": "It\u2019s so woody. It smells heavily of tobacco and not in a good way. Shared with a group of friends and consensus was that it smelled and tasted of cigarette ash mixed with water. Wine is very much a matter of personal taste but I have to confess this is the worst I\u2019ve had the displeasure of tasting.",
+        "error": 3.048146950621298
+      },
+      {
+        "source_line": 67210,
+        "wine_id": 4531623,
+        "review_rating": 1.0,
+        "prediction": 4.047274625747502,
+        "review_text": "Slight sense of tingling on the tongue. A crisp wine, easy drinking but strong. We got hints of elderflower and citrus, white peach",
+        "error": 3.0472746257475016
+      },
+      {
+        "source_line": 49239,
+        "wine_id": 1296024,
+        "review_rating": 1.0,
+        "prediction": 4.038987299859456,
+        "review_text": "Before dinner at mas farmhouse with Devin and Gary",
+        "error": 3.038987299859456
+      },
+      {
+        "source_line": 65976,
+        "wine_id": 1595280,
+        "review_rating": 1.0,
+        "prediction": 4.03283278141,
+        "review_text": "At December 2016 the wine died :(",
+        "error": 3.03283278141
+      }
+    ],
+    "medium": [
+      {
+        "source_line": 4870,
+        "wine_id": 1202961,
+        "review_rating": 3.0,
+        "prediction": 4.427370634102196,
+        "review_text": "my favourite in the schneider world! strong, heavy - cool!",
+        "error": 1.4273706341021963
+      },
+      {
+        "source_line": 1726,
+        "wine_id": 6331780,
+        "review_rating": 3.0,
+        "prediction": 4.405926900940859,
+        "review_text": "Wow, I just had this incredible glass of Guerrieri Guerriero della Terra, and the plum and cherry flavors were just bursting with every sip. It was like a rich, velvety treat, with a hint of tobacco that added this unique touch. Honestly, it was such a perfectly balanced experience that I think I'm going to have to buy another bottle despite the price.",
+        "error": 1.4059269009408588
+      },
+      {
+        "source_line": 42067,
+        "wine_id": 3552489,
+        "review_rating": 3.0,
+        "prediction": 4.400362213197806,
+        "review_text": "Na. Low taste after too many amazing wines",
+        "error": 1.4003622131978064
+      },
+      {
+        "source_line": 9611,
+        "wine_id": 1203096,
+        "review_rating": 3.0,
+        "prediction": 4.3705529276098005,
+        "review_text": "Superb. Honey sweetness perfectly adapted to greek deserts",
+        "error": 1.3705529276098005
+      },
+      {
+        "source_line": 49265,
+        "wine_id": 1209306,
+        "review_rating": 3.0,
+        "prediction": 4.359531914888522,
+        "review_text": "Tastes good and almost the best I have tested in Vienna",
+        "error": 1.3595319148885219
+      },
+      {
+        "source_line": 9487,
+        "wine_id": 7135154,
+        "review_rating": 3.0,
+        "prediction": 4.326556401510326,
+        "review_text": "I just had this incredible glass of the Guerrieri Guerriero del Mare 2024, and what really hit me was the subtle yet delightful hint of peach dancing with a touch of honey. It felt like sipping on a summer breeze by the sea, with just the right amount of sweetness and a gentle zing. I was genuinely surprised by how much I enjoyed it, and I can't stop thinking about how well balanced it was.",
+        "error": 1.3265564015103264
+      },
+      {
+        "source_line": 6035,
+        "wine_id": 8413099,
+        "review_rating": 3.0,
+        "prediction": 4.299818058474629,
+        "review_text": "Great! But the blend! Go to the blend",
+        "error": 1.2998180584746288
+      },
+      {
+        "source_line": 70619,
+        "wine_id": 1118599,
+        "review_rating": 3.0,
+        "prediction": 4.289748858437771,
+        "review_text": "Wow. Grapefruit hits you right up front. Crisp. Very drinkable",
+        "error": 1.289748858437771
+      },
+      {
+        "source_line": 62249,
+        "wine_id": 1908150,
+        "review_rating": 3.0,
+        "prediction": 4.271510317763803,
+        "review_text": "Nice sweet wine great accompanied with desert",
+        "error": 1.271510317763803
+      },
+      {
+        "source_line": 29005,
+        "wine_id": 1323952,
+        "review_rating": 3.0,
+        "prediction": 4.264790200685009,
+        "review_text": "Young winemaker Alexander Laible. Perfect dry riesling. Clean, crispy and fresh. Lime, green Apple and white blossom. Perfect in combination with langoustine tatare, brioche, ginger, green apple and combava.",
+        "error": 1.2647902006850087
+      }
+    ],
+    "high": [
+      {
+        "source_line": 35236,
+        "wine_id": 3954418,
+        "review_rating": 5.0,
+        "prediction": 3.6128089321312222,
+        "review_text": "Too sweet for me, light, nice",
+        "error": 1.3871910678687778
+      },
+      {
+        "source_line": 52731,
+        "wine_id": 1169652,
+        "review_rating": 5.0,
+        "prediction": 3.7470469589770055,
+        "review_text": "Very basic but tasty. Nothing to write home about, just a simple tasty Bordeaux. Loads of plum and dark fruit, rounded out by a bit of slate.",
+        "error": 1.2529530410229945
+      },
+      {
+        "source_line": 43210,
+        "wine_id": 77441,
+        "review_rating": 5.0,
+        "prediction": 3.7897209753506536,
+        "review_text": "Btb light easy drinking not my favorite",
+        "error": 1.2102790246493464
+      },
+      {
+        "source_line": 70881,
+        "wine_id": 1368629,
+        "review_rating": 5.0,
+        "prediction": 3.818175833485491,
+        "review_text": "Peppery. Surprised because I don\u2019t normally care for Zinfandel but this was good",
+        "error": 1.181824166514509
+      },
+      {
+        "source_line": 31422,
+        "wine_id": 71334,
+        "review_rating": 5.0,
+        "prediction": 3.8228019107762905,
+        "review_text": "Chief,but good. Aroma and acidity is adequate. Smells good~",
+        "error": 1.1771980892237095
+      },
+      {
+        "source_line": 12068,
+        "wine_id": 1969361,
+        "review_rating": 5.0,
+        "prediction": 3.8244198073346207,
+        "review_text": "Nice, light, candy cotton, a bit fizzy. Very pleasant.",
+        "error": 1.1755801926653793
+      },
+      {
+        "source_line": 2865,
+        "wine_id": 2063511,
+        "review_rating": 5.0,
+        "prediction": 3.8280425966800458,
+        "review_text": "15% alcohol, slightly fruity on the nose, initial aromas do not do the taste justice. Not dry as advertised, no \u2018kick,\u2019 special grapes derive from Demir Kappia in south central Macedonia\u2019s wine region.",
+        "error": 1.1719574033199542
+      },
+      {
+        "source_line": 17736,
+        "wine_id": 1501373,
+        "review_rating": 5.0,
+        "prediction": 3.842421787302813,
+        "review_text": "Soft tannins and light finish, but strong enough to work with a steak tartare",
+        "error": 1.157578212697187
+      },
+      {
+        "source_line": 16469,
+        "wine_id": 1773159,
+        "review_rating": 5.0,
+        "prediction": 3.846168455703867,
+        "review_text": "I like it but remember that I like Zmora too",
+        "error": 1.1538315442961329
+      },
+      {
+        "source_line": 67575,
+        "wine_id": 4290024,
+        "review_rating": 5.0,
+        "prediction": 3.852052412613274,
+        "review_text": "Good medium body red. Solid Nebbiolo",
+        "error": 1.1479475873867262
+      }
+    ]
+  },
+  "balanced_regression": {
+    "low": [
+      {
+        "source_line": 12027,
+        "wine_id": 1163267,
+        "review_rating": 1.0,
+        "prediction": 4.20526647567749,
+        "review_text": "The Vivino community never ceases to amaze... this afternoon I opened my doors to host the affable Alex Gunz and Paul Robles. New friendships we born. The theme was Noughties Whites and Nineties Reds. The line-up was... - 16 Herrenberg Honigsacke Glera - 01 Musar Blanc - 07 Querbach Edition Riesling - 05 Heredia Tondonia Blanco - 90 La Nerthe - 96 Delas Les Bressards Hermitage - 96 Torres Mas la Plana - 86 Tronquoy-Lalande Afternoon drinking is the best!",
+        "error": 3.2052664756774902
+      },
+      {
+        "source_line": 3517,
+        "wine_id": 1926640,
+        "review_rating": 1.0,
+        "prediction": 3.4983973503112793,
+        "review_text": "Soft and slight interesting palate.",
+        "error": 2.4983973503112793
+      },
+      {
+        "source_line": 1071,
+        "wine_id": 1397983,
+        "review_rating": 1.0,
+        "prediction": 3.3659143447875977,
+        "review_text": "Pale yellow colour, and a nose of candied apricots and fresh grass. Sweet, but not as much as many other dessert wines, with plenty of acidity. The flavour is a bit difficult to characterise, somewhat nondescript (it's a bit reminescent of fruit seeds and pits), but pleasant nonetheless. A bit different to most desseet wines I've tried before.",
+        "error": 2.3659143447875977
+      },
+      {
+        "source_line": 46371,
+        "wine_id": 2115486,
+        "review_rating": 2.0,
+        "prediction": 4.3305768966674805,
+        "review_text": "Josh rates this 3 star. Good on the skiing holid ay.",
+        "error": 2.3305768966674805
+      },
+      {
+        "source_line": 63757,
+        "wine_id": 1751560,
+        "review_rating": 1.5,
+        "prediction": 3.8210866451263428,
+        "review_text": "Honey, Manuka honey, apricot, peaches and cream. Very sweet. Medium-full bodied",
+        "error": 2.3210866451263428
+      },
+      {
+        "source_line": 49239,
+        "wine_id": 1296024,
+        "review_rating": 1.0,
+        "prediction": 3.3079001903533936,
+        "review_text": "Before dinner at mas farmhouse with Devin and Gary",
+        "error": 2.3079001903533936
+      },
+      {
+        "source_line": 3631,
+        "wine_id": 7402491,
+        "review_rating": 1.0,
+        "prediction": 3.3076043128967285,
+        "review_text": "Crocetta wine from Golvet, Berlin. Like a sherry. Too sweet!",
+        "error": 2.3076043128967285
+      },
+      {
+        "source_line": 26876,
+        "wine_id": 5889145,
+        "review_rating": 1.1,
+        "prediction": 3.4056758880615234,
+        "review_text": "Aromatic. Not unlike perfume on the nose. Yeast and roses. Soapy palate. Perfume and yeast aftertaste.",
+        "error": 2.3056758880615233
+      },
+      {
+        "source_line": 58178,
+        "wine_id": 3365121,
+        "review_rating": 1.0,
+        "prediction": 3.23067045211792,
+        "review_text": "Waited too long to open this one...by a few years",
+        "error": 2.23067045211792
+      },
+      {
+        "source_line": 1824,
+        "wine_id": 3772025,
+        "review_rating": 1.0,
+        "prediction": 3.1803321838378906,
+        "review_text": "Very rich and jammy. A lot of concentrated milk taste, some leathery and game flavors. Lot of residual sugar and sweet. Not my taste.",
+        "error": 2.1803321838378906
+      }
+    ],
+    "medium": [
+      {
+        "source_line": 43772,
+        "wine_id": 1313839,
+        "review_rating": 3.5,
+        "prediction": 1.0,
+        "review_text": "I did not like it much",
+        "error": 2.5
+      },
+      {
+        "source_line": 28050,
+        "wine_id": 2417183,
+        "review_rating": 3.7,
+        "prediction": 1.409712314605713,
+        "review_text": "Nah, a bit bland and acidic. It's all right but something is off.",
+        "error": 2.2902876853942873
+      },
+      {
+        "source_line": 29587,
+        "wine_id": 1803926,
+        "review_rating": 3.9,
+        "prediction": 1.6358550786972046,
+        "review_text": "Good, but not my taste",
+        "error": 2.2641449213027953
+      },
+      {
+        "source_line": 12173,
+        "wine_id": 4530389,
+        "review_rating": 3.8,
+        "prediction": 1.5593373775482178,
+        "review_text": "Wouldn\u2019t have paid this much.",
+        "error": 2.240662622451782
+      },
+      {
+        "source_line": 21357,
+        "wine_id": 23239,
+        "review_rating": 3.8,
+        "prediction": 1.5696728229522705,
+        "review_text": "Too pricy for what it is.",
+        "error": 2.2303271770477293
+      },
+      {
+        "source_line": 61514,
+        "wine_id": 1828742,
+        "review_rating": 3.5,
+        "prediction": 1.2805628776550293,
+        "review_text": "A kind of disappointment for such a price tag. Not bad, though some lack of accidity and rather flat nose and taste.",
+        "error": 2.2194371223449707
+      },
+      {
+        "source_line": 41197,
+        "wine_id": 1724530,
+        "review_rating": 3.2,
+        "prediction": 1.0,
+        "review_text": "Maybe I got a bunk bottle, but terrible",
+        "error": 2.2
+      },
+      {
+        "source_line": 17012,
+        "wine_id": 1151783,
+        "review_rating": 3.5,
+        "prediction": 1.3160948753356934,
+        "review_text": "Disappointing for it's price point.",
+        "error": 2.1839051246643066
+      },
+      {
+        "source_line": 34207,
+        "wine_id": 18794,
+        "review_rating": 3.7,
+        "prediction": 1.5485997200012207,
+        "review_text": "Just not my style. Acidity ok too flat and nothing special",
+        "error": 2.1514002799987795
+      },
+      {
+        "source_line": 34961,
+        "wine_id": 12418851,
+        "review_rating": 3.8,
+        "prediction": 1.756276249885559,
+        "review_text": "It was very alcoholly, needed to let sit and breathe. Probably won't get again",
+        "error": 2.0437237501144407
+      }
+    ],
+    "high": [
+      {
+        "source_line": 24845,
+        "wine_id": 1136817,
+        "review_rating": 5.0,
+        "prediction": 1.2101534605026245,
+        "review_text": "taste did not worsen even in the last glass!!!",
+        "error": 3.7898465394973755
+      },
+      {
+        "source_line": 35582,
+        "wine_id": 1783010,
+        "review_rating": 4.8,
+        "prediction": 1.9646918773651123,
+        "review_text": "2018 is very different than the 2017",
+        "error": 2.8353081226348875
+      },
+      {
+        "source_line": 36903,
+        "wine_id": 2139298,
+        "review_rating": 4.5,
+        "prediction": 1.6990046501159668,
+        "review_text": "It's aromatic, and dry.. the only problem is its rare and expensive in Korea",
+        "error": 2.800995349884033
+      },
+      {
+        "source_line": 13472,
+        "wine_id": 3758979,
+        "review_rating": 5.0,
+        "prediction": 2.263010263442993,
+        "review_text": "Well, I didn't expect anything from polish wine. The outcome was perfect.",
+        "error": 2.736989736557007
+      },
+      {
+        "source_line": 18973,
+        "wine_id": 1123729,
+        "review_rating": 5.0,
+        "prediction": 2.297299861907959,
+        "review_text": "Not like an sb very different complex",
+        "error": 2.702700138092041
+      },
+      {
+        "source_line": 35236,
+        "wine_id": 3954418,
+        "review_rating": 5.0,
+        "prediction": 2.312244415283203,
+        "review_text": "Too sweet for me, light, nice",
+        "error": 2.687755584716797
+      },
+      {
+        "source_line": 41343,
+        "wine_id": 6141269,
+        "review_rating": 5.0,
+        "prediction": 2.346834182739258,
+        "review_text": "Dry, refreshing, no nose. Doesn\u2019t have the acidic wine taste.",
+        "error": 2.653165817260742
+      },
+      {
+        "source_line": 17010,
+        "wine_id": 1151783,
+        "review_rating": 4.5,
+        "prediction": 1.8653132915496826,
+        "review_text": "Thirsty Thursday leaves no room for uncommitted people",
+        "error": 2.6346867084503174
+      },
+      {
+        "source_line": 10933,
+        "wine_id": 1899109,
+        "review_rating": 5.0,
+        "prediction": 2.3824689388275146,
+        "review_text": "Shame it appears to have all gone!!!",
+        "error": 2.6175310611724854
+      },
+      {
+        "source_line": 35204,
+        "wine_id": 3954418,
+        "review_rating": 5.0,
+        "prediction": 2.389765977859497,
+        "review_text": "Nice to drink this again. Rebel Rebel.",
+        "error": 2.610234022140503
+      }
+    ]
+  }
+}

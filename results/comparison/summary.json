@@ -1,0 +1,488 @@
+{
+  "input_sha256": "3127d1d55d4d1f8d4f9447fcf93798c60d8eb99c228269a7efd1d2788e026802",
+  "studies": [
+    "results/experiments",
+    "results/semantic",
+    "results/robust"
+  ],
+  "distinct_configurations": 42,
+  "development_rows": 58029,
+  "test_rows": 14505,
+  "selection_policy": "Select across both studies by mean grouped-CV objective only; held-out metrics do not select candidates.",
+  "selections": {
+    "classification": {
+      "candidate": "logreg_char_soft",
+      "study": "results/experiments",
+      "artifact": "results/experiments/models/best_classification.joblib",
+      "cv_mean": {
+        "macro_f1": 0.5010082160466328,
+        "balanced_accuracy": 0.4783329535794645,
+        "accuracy": 0.8173325502804777
+      },
+      "cv_std": {
+        "macro_f1": 0.012114799231759005,
+        "balanced_accuracy": 0.015844593478926174,
+        "accuracy": 0.0025468642453393988
+      },
+      "test_scores": {
+        "accuracy": 0.8132368148914167,
+        "balanced_accuracy": 0.5161851196108956,
+        "macro_f1": 0.5221641739432092,
+        "weighted_f1": 0.8063807694554285,
+        "quadratic_kappa": 0.36209432995587476,
+        "band_mae": 0.1926232333678042,
+        "prediction_seconds": 2.0018854619993363,
+        "classification_report": {
+          "low": {
+            "precision": 0.27007299270072993,
+            "recall": 0.27205882352941174,
+            "f1-score": 0.27106227106227104,
+            "support": 136.0
+          },
+          "medium": {
+            "precision": 0.44299347061778,
+            "recall": 0.36795994993742176,
+            "f1-score": 0.40200546946216953,
+            "support": 2397.0
+          },
+          "high": {
+            "precision": 0.8788074654601277,
+            "recall": 0.9085365853658537,
+            "f1-score": 0.8934247813051871,
+            "support": 11972.0
+          },
+          "accuracy": 0.8132368148914167,
+          "macro avg": {
+            "precision": 0.5306246429262126,
+            "recall": 0.5161851196108956,
+            "f1-score": 0.5221641739432092,
+            "support": 14505.0
+          },
+          "weighted avg": {
+            "precision": 0.8010801966609283,
+            "recall": 0.8132368148914167,
+            "f1-score": 0.8063807694554285,
+            "support": 14505.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            37,
+            58,
+            41
+          ],
+          [
+            56,
+            882,
+            1459
+          ],
+          [
+            44,
+            1051,
+            10877
+          ]
+        ],
+        "log_loss": 0.4542909562587738
+      },
+      "baseline_test_scores": {
+        "accuracy": 0.7334712168217856,
+        "balanced_accuracy": 0.5520541010654676,
+        "macro_f1": 0.4969866501403734,
+        "weighted_f1": 0.7599915786490338,
+        "quadratic_kappa": 0.3346702484621571,
+        "band_mae": 0.2739744915546363,
+        "prediction_seconds": 1.938681905001431,
+        "classification_report": {
+          "low": {
+            "precision": 0.18636363636363637,
+            "recall": 0.3014705882352941,
+            "f1-score": 0.2303370786516854,
+            "support": 136.0
+          },
+          "medium": {
+            "precision": 0.3370059880239521,
+            "recall": 0.5869837296620776,
+            "f1-score": 0.4281801582471089,
+            "support": 2397.0
+          },
+          "high": {
+            "precision": 0.9090999010880316,
+            "recall": 0.7677079852990311,
+            "f1-score": 0.8324427135223259,
+            "support": 11972.0
+          },
+          "accuracy": 0.7334712168217856,
+          "macro avg": {
+            "precision": 0.4774898418252067,
+            "recall": 0.5520541010654676,
+            "f1-score": 0.4969866501403734,
+            "support": 14505.0
+          },
+          "weighted avg": {
+            "precision": 0.8077830281740629,
+            "recall": 0.7334712168217856,
+            "f1-score": 0.7599915786490338,
+            "support": 14505.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            41,
+            81,
+            14
+          ],
+          [
+            85,
+            1407,
+            905
+          ],
+          [
+            94,
+            2687,
+            9191
+          ]
+        ],
+        "log_loss": 0.5676072239875793
+      },
+      "paired_group_bootstrap": {
+        "metric": "macro_f1",
+        "gain_direction": "candidate minus baseline",
+        "95_percent_interval": [
+          0.005813946328210188,
+          0.04284607191877448
+        ],
+        "bootstrap_repetitions": 2000,
+        "independent_test_groups": 177
+      }
+    },
+    "regression": {
+      "candidate": "svr_word_char_C0.1",
+      "study": "results/robust",
+      "artifact": "results/robust/models/best_regression.joblib",
+      "cv_mean": {
+        "mae": 0.25759667942026676,
+        "rmse": 0.3813148369893859,
+        "macro_band_mae": 0.7948104996043422,
+        "band_macro_f1": 0.4191055777883144
+      },
+      "cv_std": {
+        "mae": 0.0018715334456749601,
+        "rmse": 0.0018890227461096963,
+        "macro_band_mae": 0.004728755507095763,
+        "band_macro_f1": 0.004083696966112679
+      },
+      "test_scores": {
+        "mae": 0.2644461465319564,
+        "rmse": 0.3863032874125289,
+        "median_absolute_error": 0.17525679429455998,
+        "r2": 0.19723007677409965,
+        "within_0_5": 0.8586004825922096,
+        "within_1_0": 0.9795243019648397,
+        "macro_band_mae": 0.7985544297323166,
+        "by_rating_band": {
+          "low": {
+            "support": 136,
+            "mae": 1.7627659230441879,
+            "rmse": 1.863931549219755,
+            "bias": 1.7627659230441879
+          },
+          "medium": {
+            "support": 2397,
+            "mae": 0.4157694075894359,
+            "rmse": 0.49822706581357273,
+            "bias": 0.4094945445575301
+          },
+          "high": {
+            "support": 11972,
+            "mae": 0.2171279585633261,
+            "rmse": 0.30271628101984344,
+            "bias": -0.12468146823603249
+          }
+        },
+        "band_accuracy": 0.7620820406756291,
+        "band_macro_f1": 0.4261527515521619,
+        "band_confusion_matrix": [
+          [
+            0,
+            107,
+            29
+          ],
+          [
+            0,
+            1261,
+            1136
+          ],
+          [
+            0,
+            2179,
+            9793
+          ]
+        ]
+      },
+      "baseline_test_scores": {
+        "mae": 0.26562715500480183,
+        "rmse": 0.3830559853027014,
+        "median_absolute_error": 0.18464231491088867,
+        "r2": 0.21066967147894167,
+        "within_0_5": 0.858255773871079,
+        "within_1_0": 0.9808341951051361,
+        "macro_band_mae": 0.7842280236288729,
+        "by_rating_band": {
+          "low": {
+            "support": 136,
+            "mae": 1.7198334546650158,
+            "rmse": 1.8228271844469608,
+            "bias": 1.7198334546650158
+          },
+          "medium": {
+            "support": 2397,
+            "mae": 0.41331206724750136,
+            "rmse": 0.4956493988875119,
+            "bias": 0.4010467123478017
+          },
+          "high": {
+            "support": 11972,
+            "mae": 0.21953854897410183,
+            "rmse": 0.30140444148398055,
+            "bias": -0.11421238349665377
+          }
+        },
+        "band_accuracy": 0.7760772147535333,
+        "band_macro_f1": 0.4325989186938601,
+        "band_confusion_matrix": [
+          [
+            0,
+            106,
+            30
+          ],
+          [
+            0,
+            1230,
+            1167
+          ],
+          [
+            0,
+            1945,
+            10027
+          ]
+        ]
+      },
+      "paired_group_bootstrap": {
+        "gain_direction": "baseline error minus candidate error",
+        "mae_gain_95_percent_interval": [
+          8.317209282005384e-05,
+          0.002179672205345191
+        ],
+        "macro_band_mae_gain_95_percent_interval": [
+          -0.019037210533438757,
+          -0.009085254773893551
+        ],
+        "bootstrap_repetitions": 2000,
+        "independent_test_groups": 177
+      }
+    },
+    "balanced_regression": {
+      "candidate": "semantic_ridge_weighted_p1.0",
+      "study": "results/semantic",
+      "artifact": "results/semantic/models/best_balanced_regression.joblib",
+      "cv_mean": {
+        "mae": 0.5175820332745215,
+        "rmse": 0.6532429434760237,
+        "macro_band_mae": 0.5647915677452622,
+        "band_macro_f1": 0.27183870208729116
+      },
+      "cv_std": {
+        "mae": 0.007951474033702196,
+        "rmse": 0.007877703561346759,
+        "macro_band_mae": 0.006405671113726379,
+        "band_macro_f1": 0.003992132950696674
+      },
+      "test_scores": {
+        "mae": 0.5352190877552158,
+        "rmse": 0.6731375350174872,
+        "median_absolute_error": 0.4534341812133791,
+        "r2": -1.437484714391315,
+        "within_0_5": 0.5432609445018959,
+        "within_1_0": 0.8710789382971389,
+        "macro_band_mae": 0.6006648407380356,
+        "by_rating_band": {
+          "low": {
+            "support": 136,
+            "mae": 0.8608357937896952,
+            "rmse": 1.0424709312895373,
+            "bias": 0.7671069047030281
+          },
+          "medium": {
+            "support": 2397,
+            "mae": 0.3782008456149398,
+            "rmse": 0.49435083636341454,
+            "bias": -0.10093343988974787
+          },
+          "high": {
+            "support": 11972,
+            "mae": 0.5629578828094717,
+            "rmse": 0.6983607936048185,
+            "bias": -0.5170039876025933
+          }
+        },
+        "band_accuracy": 0.3280248190279214,
+        "band_macro_f1": 0.27074985932231527,
+        "band_confusion_matrix": [
+          [
+            76,
+            58,
+            2
+          ],
+          [
+            344,
+            1812,
+            241
+          ],
+          [
+            449,
+            8653,
+            2870
+          ]
+        ]
+      },
+      "baseline_test_scores": {
+        "mae": 0.26562715500480183,
+        "rmse": 0.3830559853027014,
+        "median_absolute_error": 0.18464231491088867,
+        "r2": 0.21066967147894167,
+        "within_0_5": 0.858255773871079,
+        "within_1_0": 0.9808341951051361,
+        "macro_band_mae": 0.7842280236288729,
+        "by_rating_band": {
+          "low": {
+            "support": 136,
+            "mae": 1.7198334546650158,
+            "rmse": 1.8228271844469608,
+            "bias": 1.7198334546650158
+          },
+          "medium": {
+            "support": 2397,
+            "mae": 0.41331206724750136,
+            "rmse": 0.4956493988875119,
+            "bias": 0.4010467123478017
+          },
+          "high": {
+            "support": 11972,
+            "mae": 0.21953854897410183,
+            "rmse": 0.30140444148398055,
+            "bias": -0.11421238349665377
+          }
+        },
+        "band_accuracy": 0.7760772147535333,
+        "band_macro_f1": 0.4325989186938601,
+        "band_confusion_matrix": [
+          [
+            0,
+            106,
+            30
+          ],
+          [
+            0,
+            1230,
+            1167
+          ],
+          [
+            0,
+            1945,
+            10027
+          ]
+        ]
+      },
+      "paired_group_bootstrap": {
+        "gain_direction": "baseline error minus candidate error",
+        "mae_gain_95_percent_interval": [
+          -0.27992022298786334,
+          -0.2591721102164217
+        ],
+        "macro_band_mae_gain_95_percent_interval": [
+          0.15587839448387872,
+          0.21082924629255043
+        ],
+        "bootstrap_repetitions": 2000,
+        "independent_test_groups": 177
+      }
+    }
+  },
+  "data_audit": {
+    "rows": 72534,
+    "rating_band_counts": {
+      "low": 682,
+      "medium": 11983,
+      "high": 59869
+    },
+    "explicit_score_expression_reviews": 1829,
+    "prepared_text_changed_reviews": 7427,
+    "source_policy": "Source records and target ratings are preserved; transformations are inside feature pipelines only."
+  },
+  "regression_pareto_frontier": [
+    {
+      "candidate": "svr_word_char_C0.1",
+      "study": "results/robust",
+      "cv_mae": 0.25759667942026676,
+      "cv_macro_band_mae": 0.7948104996043422,
+      "cv_low_mae": 1.748627440692287
+    },
+    {
+      "candidate": "ridge_word_char_p0.0",
+      "study": "results/experiments",
+      "cv_mae": 0.25886198924702636,
+      "cv_macro_band_mae": 0.7757367369060241,
+      "cv_low_mae": 1.6935314653896374
+    },
+    {
+      "candidate": "ridge_prepared_p0.0",
+      "study": "results/experiments",
+      "cv_mae": 0.25906983986975984,
+      "cv_macro_band_mae": 0.7745632292621455,
+      "cv_low_mae": 1.6895020846314264
+    },
+    {
+      "candidate": "ridge_char_a1",
+      "study": "results/experiments",
+      "cv_mae": 0.2740772080203959,
+      "cv_macro_band_mae": 0.7247898804080825,
+      "cv_low_mae": 1.5346280754489057
+    },
+    {
+      "candidate": "ridge_word_char_p0.5",
+      "study": "results/experiments",
+      "cv_mae": 0.29381702906432194,
+      "cv_macro_band_mae": 0.641859747337587,
+      "cv_low_mae": 1.3197248198127172
+    },
+    {
+      "candidate": "ridge_prepared_p0.5",
+      "study": "results/experiments",
+      "cv_mae": 0.29408782751807716,
+      "cv_macro_band_mae": 0.6397889250974088,
+      "cv_low_mae": 1.312060479959893
+    },
+    {
+      "candidate": "semantic_ridge_weighted_p0.5",
+      "study": "results/semantic",
+      "cv_mae": 0.3241416214511342,
+      "cv_macro_band_mae": 0.6336845492111074,
+      "cv_low_mae": 1.2455958941250003
+    },
+    {
+      "candidate": "ridge_prepared_p1.0",
+      "study": "results/experiments",
+      "cv_mae": 0.38757935337214394,
+      "cv_macro_band_mae": 0.569025100735464,
+      "cv_low_mae": 0.9986421766014711
+    },
+    {
+      "candidate": "semantic_ridge_weighted_p1.0",
+      "study": "results/semantic",
+      "cv_mae": 0.5175820332745215,
+      "cv_macro_band_mae": 0.5647915677452622,
+      "cv_low_mae": 0.7669055217962605
+    }
+  ],
+  "frontier_policy": "Non-dominated development-CV tradeoffs between overall MAE and macro rating-band MAE. Unselected configurations have no held-out scores."
+}

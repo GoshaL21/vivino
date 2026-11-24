@@ -1,0 +1,16 @@
+study,role,candidate,task,test_macro_f1,test_mae,test_macro_band_mae,test_low_mae
+results/experiments,best_classification,logreg_char_soft,classification,0.5221641739432092,,,
+results/experiments,best_regression,ridge_word_char_p0.0,regression,,0.264302411225696,0.7790396799680209,1.7097621454912073
+results/experiments,best_balanced_regression,ridge_prepared_p1.0,regression,,0.3953416956428494,0.5876598282117915,1.045571054255261
+results/experiments,baseline_classification,baseline_logreg_stats,classification,0.4969866501403734,,,
+results/experiments,baseline_regression,baseline_ridge,regression,,0.26562715500480183,0.7842280236288729,1.7198334546650158
+results/semantic,best_classification,baseline_logreg_stats,classification,0.4969866501403734,,,
+results/semantic,best_regression,baseline_ridge,regression,,0.26562715500480183,0.7842280236288729,1.7198334546650158
+results/semantic,best_balanced_regression,semantic_ridge_weighted_p1.0,regression,,0.5352190877552158,0.6006648407380356,0.8608357937896952
+results/semantic,baseline_classification,baseline_logreg_stats,classification,0.4969866501403734,,,
+results/semantic,baseline_regression,baseline_ridge,regression,,0.26562715500480183,0.7842280236288729,1.7198334546650158
+results/robust,best_classification,baseline_logreg_stats,classification,0.4969866501403734,,,
+results/robust,best_regression,svr_word_char_C0.1,regression,,0.2644461465319564,0.7985544297323166,1.7627659230441879
+results/robust,best_balanced_regression,semantic_boost_balanced,regression,,0.46678829717590964,0.6142216155963368,1.0275701446875214
+results/robust,baseline_classification,baseline_logreg_stats,classification,0.4969866501403734,,,
+results/robust,baseline_regression,baseline_ridge,regression,,0.26562715500480183,0.7842280236288729,1.7198334546650158

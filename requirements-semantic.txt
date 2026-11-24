@@ -1,0 +1,4 @@
+-r requirements-training.txt
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface-hub==2.4.0

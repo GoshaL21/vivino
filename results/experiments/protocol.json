@@ -1,0 +1,279 @@
+{
+  "task": "experiments",
+  "input_file": "data/wine_reviews_flat.jsonl",
+  "input_sha256": "3127d1d55d4d1f8d4f9447fcf93798c60d8eb99c228269a7efd1d2788e026802",
+  "config": {
+    "seed": 42,
+    "folds": 4,
+    "word_features": 40000,
+    "char_features": 60000,
+    "jobs": 4
+  },
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "candidates": [
+    {
+      "name": "majority",
+      "task": "classification",
+      "features": "word",
+      "kind": "dummy"
+    },
+    {
+      "name": "median",
+      "task": "regression",
+      "features": "word",
+      "kind": "dummy"
+    },
+    {
+      "name": "baseline_logreg_stats",
+      "task": "classification",
+      "features": "word_stats",
+      "kind": "logreg",
+      "C": 1.0,
+      "power": 1.0
+    },
+    {
+      "name": "logreg_word",
+      "task": "classification",
+      "features": "word",
+      "kind": "logreg",
+      "C": 1.0,
+      "power": 1.0
+    },
+    {
+      "name": "logreg_char_C0.3",
+      "task": "classification",
+      "features": "word_char",
+      "kind": "logreg",
+      "C": 0.3,
+      "power": 1.0
+    },
+    {
+      "name": "logreg_char_C1.0",
+      "task": "classification",
+      "features": "word_char",
+      "kind": "logreg",
+      "C": 1.0,
+      "power": 1.0
+    },
+    {
+      "name": "logreg_char_C3.0",
+      "task": "classification",
+      "features": "word_char",
+      "kind": "logreg",
+      "C": 3.0,
+      "power": 1.0
+    },
+    {
+      "name": "logreg_char_soft",
+      "task": "classification",
+      "features": "word_char",
+      "kind": "logreg",
+      "C": 1.0,
+      "power": 0.5
+    },
+    {
+      "name": "logreg_prepared_p0.5",
+      "task": "classification",
+      "features": "prepared",
+      "kind": "logreg",
+      "C": 1.0,
+      "power": 0.5
+    },
+    {
+      "name": "logreg_prepared_p1.0",
+      "task": "classification",
+      "features": "prepared",
+      "kind": "logreg",
+      "C": 1.0,
+      "power": 1.0
+    },
+    {
+      "name": "svc_char",
+      "task": "classification",
+      "features": "word_char",
+      "kind": "svc",
+      "C": 1.0,
+      "power": 1.0
+    },
+    {
+      "name": "complement_nb_a0.1",
+      "task": "classification",
+      "features": "word",
+      "kind": "complement_nb",
+      "alpha": 0.1
+    },
+    {
+      "name": "complement_nb_a1.0",
+      "task": "classification",
+      "features": "word",
+      "kind": "complement_nb",
+      "alpha": 1.0
+    },
+    {
+      "name": "nb_svm_balancedFalse",
+      "task": "classification",
+      "features": "word",
+      "kind": "nb_svm",
+      "C": 1.0,
+      "balanced": false
+    },
+    {
+      "name": "nb_svm_balancedTrue",
+      "task": "classification",
+      "features": "word",
+      "kind": "nb_svm",
+      "C": 1.0,
+      "balanced": true
+    },
+    {
+      "name": "baseline_ridge",
+      "task": "regression",
+      "features": "word",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 0.0
+    },
+    {
+      "name": "ridge_char_a1",
+      "task": "regression",
+      "features": "word_char",
+      "kind": "ridge",
+      "alpha": 1.0,
+      "power": 0.0
+    },
+    {
+      "name": "ridge_word_char_p0.0",
+      "task": "regression",
+      "features": "word_char",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 0.0
+    },
+    {
+      "name": "ridge_word_char_p0.5",
+      "task": "regression",
+      "features": "word_char",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 0.5
+    },
+    {
+      "name": "ridge_word_char_p1.0",
+      "task": "regression",
+      "features": "word_char",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 1.0
+    },
+    {
+      "name": "ridge_prepared_p0.0",
+      "task": "regression",
+      "features": "prepared",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 0.0
+    },
+    {
+      "name": "ridge_prepared_p0.5",
+      "task": "regression",
+      "features": "prepared",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 0.5
+    },
+    {
+      "name": "ridge_prepared_p1.0",
+      "task": "regression",
+      "features": "prepared",
+      "kind": "ridge",
+      "alpha": 10.0,
+      "power": 1.0
+    }
+  ],
+  "development_rows": 58029,
+  "held_out_rows": 14505,
+  "predictors": [
+    "review_text"
+  ],
+  "excluded_columns": [
+    "wine_id",
+    "wine_name",
+    "rating",
+    "review_index",
+    "review_rating"
+  ],
+  "selection_rules": {
+    "best_classification": "maximum mean fold macro_f1",
+    "best_regression": "minimum mean fold mae",
+    "best_balanced_regression": "minimum mean fold macro_band_mae"
+  },
+  "preparation": "Feature-only: optional contraction expansion and masking explicitly written scores. Numeric labels and source records are unchanged.",
+  "validation_policy": "Grouped development CV, fitting all feature transforms and label-derived weights separately inside each training fold. Original held-out test groups are excluded from selection.",
+  "folds": [
+    {
+      "fold": 0,
+      "train_rows": 43523,
+      "validation_rows": 14506,
+      "train_classes": [
+        409,
+        7190,
+        35924
+      ],
+      "validation_classes": [
+        137,
+        2396,
+        11973
+      ]
+    },
+    {
+      "fold": 1,
+      "train_rows": 43523,
+      "validation_rows": 14506,
+      "train_classes": [
+        410,
+        7189,
+        35924
+      ],
+      "validation_classes": [
+        136,
+        2397,
+        11973
+      ]
+    },
+    {
+      "fold": 2,
+      "train_rows": 43522,
+      "validation_rows": 14507,
+      "train_classes": [
+        410,
+        7189,
+        35923
+      ],
+      "validation_classes": [
+        136,
+        2397,
+        11974
+      ]
+    },
+    {
+      "fold": 3,
+      "train_rows": 43519,
+      "validation_rows": 14510,
+      "train_classes": [
+        409,
+        7190,
+        35920
+      ],
+      "validation_classes": [
+        137,
+        2396,
+        11977
+      ]
+    }
+  ]
+}
