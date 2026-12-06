@@ -1,0 +1,50 @@
+{
+  "H": {
+    "regression": {
+      "k": null,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    },
+    "classification": {
+      "k": null,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    }
+  },
+  "I": {
+    "regression": {
+      "k": 2,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    },
+    "classification": {
+      "k": 5,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    }
+  },
+  "J": {
+    "regression": {
+      "k": 20,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    },
+    "classification": {
+      "k": 10,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    }
+  },
+  "K": {
+    "regression": {
+      "k": 10,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    },
+    "classification": {
+      "k": 2,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    }
+  }
+}
