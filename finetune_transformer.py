@@ -224,7 +224,9 @@ def plot_curves(curves, choice, path):
 
 
 def folds(data):
-    choice = json.loads((OUT / "tuning" / "choice.json").read_text())
+    # fold_setting.json (the user's final choice) overrides the automatic choice.json if present.
+    setting = OUT / "tuning" / "fold_setting.json"
+    choice = json.loads((setting if setting.exists() else OUT / "tuning" / "choice.json").read_text())
     lr, epochs = choice["lr"], choice["epochs"]
     pred_dir = OUT / "predictions"
     pred_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,7 @@
+{
+  "lr": 2e-05,
+  "epochs": 2,
+  "selected_by": "user decision: the top-3 settings by validation MAE (3e-5/2 ep 0.2480, 2e-5/2 ep 0.2490, 1e-5/3 ep 0.2498) are within 0.002 MAE, so the tie is broken by validation low-class F1 (2e-5/2 ep: 0.351, highest of the three)",
+  "automatic_choice_by_mae": {"lr": 3e-05, "epochs": 2},
+  "fixed_epochs_no_early_stopping_on_held_out_folds": true
+}
