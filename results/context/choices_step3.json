@@ -1,0 +1,80 @@
+{
+  "A": {
+    "regression": {},
+    "classification": {}
+  },
+  "B": {
+    "regression": {
+      "k": null,
+      "alpha": 3.0
+    },
+    "classification": {
+      "k": null,
+      "C": 3.0
+    }
+  },
+  "C": {
+    "regression": {
+      "k": 5,
+      "alpha": 30.0
+    },
+    "classification": {
+      "k": 2,
+      "C": 0.3
+    }
+  },
+  "D": {
+    "regression": {
+      "k": null,
+      "alpha": 1.0
+    },
+    "classification": {
+      "k": null,
+      "C": 0.3
+    }
+  },
+  "E": {
+    "regression": {
+      "k": 5,
+      "alpha": 3.0
+    },
+    "classification": {
+      "k": 20,
+      "C": 0.3
+    }
+  },
+  "F": {
+    "regression": {
+      "k": null,
+      "alpha": 3.0
+    },
+    "classification": {
+      "k": null,
+      "C": 3.0
+    }
+  },
+  "G": {
+    "regression": {
+      "k": 5,
+      "alpha": 3.0
+    },
+    "classification": {
+      "k": 20,
+      "C": 1.0
+    }
+  },
+  "G_hgb": {
+    "regression": {
+      "k": 2,
+      "hgb": 0,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    },
+    "classification": {
+      "k": 2,
+      "hgb": 0,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15
+    }
+  }
+}

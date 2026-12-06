@@ -1,0 +1,150 @@
+{
+  "official_file": "data/wine_reviews_flat.jsonl",
+  "official_sha256": "3127d1d55d4d1f8d4f9447fcf93798c60d8eb99c228269a7efd1d2788e026802",
+  "raw_file_sha256": "847e729df15765505cd9a4f262a477809a19ddb2ebeab431a599f41b3f3a4fbc",
+  "id_recovery": "official rows carry no review id; recovered by in-order matching of normalized text + rating within each wine against the raw file, which is aligned 1:1 with data/wines_with_reviews.jsonl",
+  "split": {
+    "seed": 42,
+    "rows": {
+      "train": 43521,
+      "validation": 14508,
+      "test": 14505
+    },
+    "wines": {
+      "train": 599,
+      "validation": 197,
+      "test": 198
+    },
+    "wines_in_more_than_one_split": 0
+  },
+  "raw_reviews": 105610,
+  "raw_unique_ids": 105610,
+  "official_rows": 72534,
+  "matched": 72534,
+  "unmatched": 0,
+  "coverage": 1.0,
+  "official_rows_sharing_a_review_id": 0,
+  "raw_rating_differs_from_target": 0,
+  "vintage_wine_id_differs_from_wine_id": 0,
+  "missing_per_field": {
+    "rating": 0,
+    "user_ratings_count": 0,
+    "user_ratings_sum": 0,
+    "vintage_ratings_count": 0,
+    "vintage_ratings_average": 0,
+    "vintage_wine_id": 0,
+    "vintage_id": 0
+  },
+  "ranges": {
+    "rating": {
+      "n": 72534,
+      "min": 1.0,
+      "p01": 3.0,
+      "p25": 4.0,
+      "median": 4.0,
+      "p75": 4.3,
+      "p99": 5.0,
+      "max": 5.0,
+      "mean": 4.097773457964541
+    },
+    "user_ratings_count": {
+      "n": 72534,
+      "min": 0.0,
+      "p01": 3.0,
+      "p25": 181.0,
+      "median": 588.0,
+      "p75": 1657.0,
+      "p99": 13600.0,
+      "max": 22323.0,
+      "mean": 1483.7235779082912
+    },
+    "user_ratings_sum": {
+      "n": 72534,
+      "min": 0.0,
+      "p01": 12.0,
+      "p25": 702.625,
+      "median": 2266.3,
+      "p75": 6329.525000000001,
+      "p99": 53494.8,
+      "max": 84364.0,
+      "mean": 5673.740824992417
+    },
+    "vintage_ratings_count": {
+      "n": 72534,
+      "min": 1.0,
+      "p01": 8.0,
+      "p25": 133.0,
+      "median": 368.0,
+      "p75": 2692.0,
+      "p99": 94117.0,
+      "max": 263559.0,
+      "mean": 5642.137314914385
+    },
+    "vintage_ratings_average": {
+      "n": 72534,
+      "min": 0.0,
+      "p01": 0.0,
+      "p25": 4.0,
+      "median": 4.1,
+      "p75": 4.2,
+      "p99": 4.4,
+      "max": 4.7,
+      "mean": 3.918054981112306
+    }
+  },
+  "unique_reviewers": 36782,
+  "reviews_per_reviewer_in_dataset": {
+    "n": 36782,
+    "min": 1.0,
+    "p01": 1.0,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 2.0,
+    "p99": 14.0,
+    "max": 115.0,
+    "mean": 1.9719971725300418
+  },
+  "reviewers_with_inconsistent_snapshot_across_reviews": 438,
+  "sanity_user_average_in_1_5": {
+    "reviewers_checked": 36768,
+    "reviewers_outside": 0,
+    "reviewers_with_count_0": 14
+  },
+  "sanity_leave_one_out": {
+    "rows_with_count_gt_1": 72214,
+    "rows_loo_mean_outside_1_5": 0,
+    "rows_with_count_lt_1": 14
+  },
+  "vintage_rows_average_zero": 2679,
+  "vintage_rows_count_le_1": 102,
+  "reviewer_ratings_count_buckets": {
+    "reviewers": {
+      "1": 306,
+      "2-4": 914,
+      "5-19": 3049,
+      "20-99": 7001,
+      "100+": 25498
+    },
+    "reviews": {
+      "1": 306,
+      "2-4": 921,
+      "5-19": 3119,
+      "20-99": 7624,
+      "100+": 60550
+    },
+    "zero_or_missing": {
+      "reviewers": 14,
+      "reviews": 14
+    }
+  },
+  "reviewer_overlap_with_train": {
+    "validation": {
+      "reviews": 14508,
+      "reviews_whose_author_also_wrote_a_train_review": 8408
+    },
+    "test": {
+      "reviews": 14505,
+      "reviews_whose_author_also_wrote_a_train_review": 8451
+    }
+  }
+}

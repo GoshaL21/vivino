@@ -1,0 +1,16 @@
+model,eval_features,validation_r2
+"Ridge, wine LOO only (D)",as built,0.07166900690383071
+"Ridge, wine LOO only (D)",wine cols permuted within vintage,0.07709304935257733
+"HGB, wine LOO only",as built,0.8160456584569626
+"HGB, wine LOO only",wine cols permuted within vintage,-0.42527724717116855
+"HGB, wine vintage-constant only",as built,0.06566092297812598
+"HGB, wine vintage-constant only",wine cols permuted within vintage,0.06566092297812598
+"Ridge, reviewer only (C)",as built,0.11851230872752438
+"Ridge, reviewer only (C)",reviewer cols permuted within reviewer,0.12209004882216823
+"HGB, reviewer only",as built,0.10770610149796067
+"HGB, reviewer only",reviewer cols permuted within reviewer,0.11195971081460931
+"Ridge, text + wine LOO (F)",as built,0.24881396341864637
+"Ridge, text + wine LOO (F)",wine cols permuted within vintage,0.2521684755083564
+"Ridge, text + reviewer + wine LOO (G)",as built,0.32132624139569155
+"Ridge, text + reviewer + wine LOO (G)",wine cols permuted within vintage,0.32381960621811845
+"Ridge, text + reviewer + wine LOO (G)",reviewer cols permuted within reviewer,0.3237833314023456

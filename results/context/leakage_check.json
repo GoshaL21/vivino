@@ -1,0 +1,7 @@
+{
+  "corr_target_naive_mean_all": 0.40114441900135045,
+  "corr_target_loo_mean_all": 0.36202227141018084,
+  "corr_target_naive_mean_count_le4": 0.6771566078681404,
+  "corr_target_loo_mean_count_le4": 0.18305456798492187,
+  "n_count_le4": 249
+}
