@@ -1,0 +1,84 @@
+stage,model,features,target,evaluated_on,macro_f1,low_f1,mae,low_mae,r2
+S1 baseline,dummy,text statistics (ignored by majority classifier),band,test (single split),0.301,0.000,,,
+S1 baseline,logreg l2,TF-IDF + standardized text statistics,band,test (single split),0.504,0.247,,,
+S1 baseline,linear svc,TF-IDF,band,test (single split),0.443,0.084,,,
+S1 baseline,multinomial nb,TF-IDF (nonnegative; no SVD),band,test (single split),0.324,0.000,,,
+S1 baseline,hist gradient boosting,TF-IDF -> SVD + numeric text statistics,band,test (single split),0.447,0.105,,,
+S1 baseline,random forest,TF-IDF -> SVD + numeric text statistics,band,test (single split),0.307,0.000,,,
+S1 baseline,dummy mean,constant training mean,rating,test (single split),,,0.296,1.986,-0.002
+S1 baseline,dummy median,constant training median,rating,test (single split),,,0.291,1.890,-0.069
+S1 baseline,ridge tfidf,TF-IDF,rating,test (single split),,,0.267,1.747,0.202
+S1 baseline,ridge tfidf stats,TF-IDF + standardized text statistics,rating,test (single split),,,0.266,1.743,0.206
+S2 CV study,majority,word,band,4-fold CV (dev),0.301,0.000,,,
+S2 CV study,median,word,rating,4-fold CV (dev),,,0.274,1.848,-0.050
+S2 CV study,baseline logreg stats,word+stats,band,4-fold CV (dev),0.486,0.213,,,
+S2 CV study,logreg word,word,band,4-fold CV (dev),0.484,0.213,,,
+S2 CV study,logreg char C0.3,word+char,band,4-fold CV (dev),0.476,0.194,,,
+S2 CV study,logreg char C1.0,word+char,band,4-fold CV (dev),0.486,0.215,,,
+S2 CV study,logreg char C3.0,word+char,band,4-fold CV (dev),0.485,0.225,,,
+S2 CV study,logreg char soft,word+char,band,4-fold CV (dev),0.501,0.218,,,
+S2 CV study,logreg prepared p0.5,prepared,band,4-fold CV (dev),0.500,0.217,,,
+S2 CV study,logreg prepared p1.0,prepared,band,4-fold CV (dev),0.483,0.212,,,
+S2 CV study,svc char,word+char,band,4-fold CV (dev),0.470,0.165,,,
+S2 CV study,complement nb a0.1,word,band,4-fold CV (dev),0.434,0.053,,,
+S2 CV study,complement nb a1.0,word,band,4-fold CV (dev),0.409,0.035,,,
+S2 CV study,nb svm balancedFalse,word,band,4-fold CV (dev),0.411,0.080,,,
+S2 CV study,nb svm balancedTrue,word,band,4-fold CV (dev),0.457,0.125,,,
+S2 CV study,baseline ridge,word,rating,4-fold CV (dev),,,0.260,1.702,0.192
+S2 CV study,ridge char a1,word+char,rating,4-fold CV (dev),,,0.274,1.535,0.176
+S2 CV study,ridge word char p0.0,word+char,rating,4-fold CV (dev),,,0.259,1.694,0.199
+S2 CV study,ridge word char p0.5,word+char,rating,4-fold CV (dev),,,0.294,1.320,0.082
+S2 CV study,ridge word char p1.0,word+char,rating,4-fold CV (dev),,,0.388,1.004,-0.451
+S2 CV study,ridge prepared p0.0,prepared,rating,4-fold CV (dev),,,0.259,1.690,0.199
+S2 CV study,ridge prepared p0.5,prepared,rating,4-fold CV (dev),,,0.294,1.312,0.081
+S2 CV study,ridge prepared p1.0,prepared,rating,4-fold CV (dev),,,0.388,0.999,-0.450
+S3 MiniLM,semantic logreg C0.3 p0.5,embeddings,band,4-fold CV (dev),0.465,0.227,,,
+S3 MiniLM,semantic logreg C0.3 p1.0,embeddings,band,4-fold CV (dev),0.395,0.103,,,
+S3 MiniLM,semantic logreg C1.0 p0.5,embeddings,band,4-fold CV (dev),0.473,0.234,,,
+S3 MiniLM,semantic logreg C1.0 p1.0,embeddings,band,4-fold CV (dev),0.392,0.101,,,
+S3 MiniLM,semantic logreg C3.0 p0.5,embeddings,band,4-fold CV (dev),0.474,0.233,,,
+S3 MiniLM,semantic logreg C3.0 p1.0,embeddings,band,4-fold CV (dev),0.394,0.102,,,
+S3 MiniLM,semantic ridge a1.0,embeddings,rating,4-fold CV (dev),,,0.271,1.666,0.156
+S3 MiniLM,semantic ridge a10.0,embeddings,rating,4-fold CV (dev),,,0.269,1.699,0.152
+S3 MiniLM,semantic ridge a100.0,embeddings,rating,4-fold CV (dev),,,0.269,1.790,0.122
+S3 MiniLM,semantic ridge weighted p0.5,embeddings,rating,4-fold CV (dev),,,0.324,1.246,-0.073
+S3 MiniLM,semantic ridge weighted p1.0,embeddings,rating,4-fold CV (dev),,,0.518,0.767,-1.409
+S4 robust,svr word C0.1,word,rating,4-fold CV (dev),,,0.259,1.751,0.172
+S4 robust,svr word C1.0,word,rating,4-fold CV (dev),,,0.302,1.607,0.040
+S4 robust,svr word char C0.1,word+char,rating,4-fold CV (dev),,,0.258,1.749,0.179
+S4 robust,svr word char C1.0,word+char,rating,4-fold CV (dev),,,0.296,1.612,0.067
+S4 robust,svr char epsilon01,word+char,rating,4-fold CV (dev),,,0.290,1.595,0.099
+S4 robust,semantic boost squared error,embeddings,rating,4-fold CV (dev),,,0.271,1.703,0.127
+S4 robust,semantic boost absolute error,embeddings,rating,4-fold CV (dev),,,0.272,1.852,-0.013
+S4 robust,semantic boost balanced,embeddings,rating,4-fold CV (dev),,,0.446,1.029,-0.933
+S5 unified eval,majority,word,band,test (seed 42),0.301,0.000,,,
+S5 unified eval,logreg tfidf stats,word+stats,band,test (seed 42),0.498,0.231,,,
+S5 unified eval,logreg word char soft,word+char,band,test (seed 42),0.532,0.291,,,
+S5 unified eval,linear svc word char,word+char,band,test (seed 42),0.495,0.223,,,
+S5 unified eval,complement nb,word,band,test (seed 42),0.437,0.045,,,
+S5 unified eval,nb svm,word,band,test (seed 42),0.459,0.111,,,
+S5 unified eval,logreg minilm,embeddings,band,test (seed 42),0.481,0.239,,,
+S5 unified eval,median,word,rating,test (seed 42),0.301,0.000,0.291,1.890,-0.069
+S5 unified eval,ridge tfidf,word,rating,test (seed 42),0.432,0.000,0.266,1.720,0.211
+S5 unified eval,ridge word char,word+char,rating,test (seed 42),0.434,0.000,0.264,1.710,0.219
+S5 unified eval,ridge word char weighted,word+char,rating,test (seed 42),0.363,0.238,0.395,1.054,-0.437
+S5 unified eval,ridge minilm,embeddings,rating,test (seed 42),0.407,0.000,0.279,1.738,0.155
+S5 unified eval,ridge minilm weighted,embeddings,rating,test (seed 42),0.271,0.153,0.535,0.856,-1.443
+S5 unified eval,svr word char,word+char,rating,test (seed 42),0.427,0.000,0.264,1.763,0.198
+S6 context,A,dummy (mean / majority),rating + band,test,0.301,0.000,0.295,1.984,-0.002
+S6 context,B,word+char TF-IDF,rating + band,test,0.516,0.262,0.267,1.616,0.230
+S6 context,C,reviewer features only,rating + band,test,0.371,0.051,0.276,1.884,0.139
+S6 context,D,wine features only,rating + band,test,0.319,0.000,0.274,1.977,0.081
+S6 context,E,TF-IDF + reviewer,rating + band,test,0.543,0.268,0.250,1.534,0.331
+S6 context,F,TF-IDF + wine,rating + band,test,0.495,0.188,0.255,1.615,0.274
+S6 context,G,TF-IDF + reviewer + wine,rating + band,test,0.544,0.265,0.241,1.541,0.361
+S6 context,G-HGB,HGB stack: OOF text + reviewer + wine,rating + band,test,0.550,0.273,0.232,1.405,0.388
+S6 context,Dev,text predicts y - reviewer mean,rating + band,test,0.434,0.027,0.264,1.540,0.277
+S7 transformer,H,fine-tuned DistilRoBERTa (text),rating + band,test,0.560,0.362,0.255,1.288,0.312
+S7 transformer,I,HGB: H + reviewer,rating + band,test,0.598,0.392,0.236,1.214,0.409
+S7 transformer,J,HGB: H + reviewer + wine,rating + band,test,0.596,0.358,0.221,1.192,0.456
+S7 transformer,K,HGB: J + TF-IDF prediction,rating + band,test,0.600,0.371,0.221,1.199,0.455
+S8 ordinal cuts,B + tuned cuts,cuts 3.56 / 3.92,band from rating,test,0.496,0.231,,,
+S8 ordinal cuts,E + tuned cuts,cuts 3.42 / 3.92,band from rating,test,0.530,0.244,,,
+S8 ordinal cuts,G-HGB + tuned cuts,cuts 3.34 / 3.94,band from rating,test,0.526,0.230,,,
+S8 ordinal cuts,H + tuned cuts,cuts 3.08 / 3.96,band from rating,test,0.566,0.347,,,

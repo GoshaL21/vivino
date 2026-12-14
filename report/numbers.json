@@ -1,0 +1,421 @@
+{
+  "rating_mean": 4.097773457964541,
+  "share_at_4_0_and_4_5": 0.5279730884826426,
+  "ordinal": {
+    "B": {
+      "label": "B TF-IDF Ridge",
+      "chosen_on": "validation (models fitted on train)",
+      "fixed": {
+        "cuts": [
+          3.0,
+          4.0
+        ],
+        "macro_f1": 0.43270649236661063,
+        "macro_f1_ci": {
+          "low": 0.4219883166034242,
+          "high": 0.445990293257793
+        },
+        "low_f1": 0.014492753623188406,
+        "low_f1_ci": {
+          "low": 0.0,
+          "high": 0.04545454545454545
+        },
+        "low_precision": 0.5,
+        "low_recall": 0.007352941176470588,
+        "medium_f1": 0.43504823151125405,
+        "confusion": [
+          [
+            1,
+            109,
+            26
+          ],
+          [
+            1,
+            1353,
+            1043
+          ],
+          [
+            0,
+            2361,
+            9611
+          ]
+        ],
+        "detector": {
+          "threshold": 3.0,
+          "precision": 0.5,
+          "recall": 0.007352941176470588,
+          "f1": 0.014492753623188406,
+          "flagged": 2
+        }
+      },
+      "tuned": {
+        "cuts": [
+          3.56,
+          3.92
+        ],
+        "macro_f1": 0.49643187260274974,
+        "macro_f1_ci": {
+          "low": 0.47437737708720085,
+          "high": 0.5198695853086399
+        },
+        "low_f1": 0.23076923076923078,
+        "low_f1_ci": {
+          "low": 0.16866835764109067,
+          "high": 0.2967404766060727
+        },
+        "low_precision": 0.19306930693069307,
+        "low_recall": 0.2867647058823529,
+        "medium_f1": 0.3657749077490775,
+        "confusion": [
+          [
+            39,
+            57,
+            40
+          ],
+          [
+            143,
+            793,
+            1461
+          ],
+          [
+            20,
+            1089,
+            10863
+          ]
+        ],
+        "detector": {
+          "threshold": 3.56,
+          "precision": 0.19306930693069307,
+          "recall": 0.2867647058823529,
+          "f1": 0.23076923076923078,
+          "flagged": 202
+        }
+      }
+    },
+    "E": {
+      "label": "E text + reviewer Ridge",
+      "chosen_on": "validation (models fitted on train)",
+      "fixed": {
+        "cuts": [
+          3.0,
+          4.0
+        ],
+        "macro_f1": 0.4550667337052869,
+        "macro_f1_ci": {
+          "low": 0.43852424690625225,
+          "high": 0.4739866471006922
+        },
+        "low_f1": 0.04225352112676056,
+        "low_f1_ci": {
+          "low": 0.0,
+          "high": 0.09150576261038766
+        },
+        "low_precision": 0.5,
+        "low_recall": 0.022058823529411766,
+        "medium_f1": 0.48,
+        "confusion": [
+          [
+            3,
+            118,
+            15
+          ],
+          [
+            2,
+            1644,
+            751
+          ],
+          [
+            1,
+            2691,
+            9280
+          ]
+        ],
+        "detector": {
+          "threshold": 3.0,
+          "precision": 0.5,
+          "recall": 0.022058823529411766,
+          "f1": 0.04225352112676056,
+          "flagged": 6
+        }
+      },
+      "tuned": {
+        "cuts": [
+          3.42,
+          3.92
+        ],
+        "macro_f1": 0.5299093605470944,
+        "macro_f1_ci": {
+          "low": 0.5056815579578315,
+          "high": 0.5548163201241894
+        },
+        "low_f1": 0.24427480916030533,
+        "low_f1_ci": {
+          "low": 0.17842684770965914,
+          "high": 0.30946703751033583
+        },
+        "low_precision": 0.25396825396825395,
+        "low_recall": 0.23529411764705882,
+        "medium_f1": 0.45600158196559226,
+        "confusion": [
+          [
+            32,
+            80,
+            24
+          ],
+          [
+            85,
+            1153,
+            1159
+          ],
+          [
+            9,
+            1427,
+            10536
+          ]
+        ],
+        "detector": {
+          "threshold": 3.44,
+          "precision": 0.2328767123287671,
+          "recall": 0.25,
+          "f1": 0.24113475177304963,
+          "flagged": 146
+        }
+      }
+    },
+    "G_hgb": {
+      "label": "G-HGB stack",
+      "chosen_on": "validation (models fitted on train)",
+      "fixed": {
+        "cuts": [
+          3.0,
+          4.0
+        ],
+        "macro_f1": 0.4987600074979068,
+        "macro_f1_ci": {
+          "low": 0.47663230876428797,
+          "high": 0.5212003431960135
+        },
+        "low_f1": 0.16243654822335027,
+        "low_f1_ci": {
+          "low": 0.1,
+          "high": 0.22772277227722773
+        },
+        "low_precision": 0.26229508196721313,
+        "low_recall": 0.11764705882352941,
+        "medium_f1": 0.4768025078369907,
+        "confusion": [
+          [
+            16,
+            108,
+            12
+          ],
+          [
+            40,
+            1521,
+            836
+          ],
+          [
+            5,
+            2354,
+            9613
+          ]
+        ],
+        "detector": {
+          "threshold": 3.0,
+          "precision": 0.26229508196721313,
+          "recall": 0.11764705882352941,
+          "f1": 0.16243654822335024,
+          "flagged": 61
+        }
+      },
+      "tuned": {
+        "cuts": [
+          3.34,
+          3.94
+        ],
+        "macro_f1": 0.5261879986906913,
+        "macro_f1_ci": {
+          "low": 0.5034876550789326,
+          "high": 0.551185857093019
+        },
+        "low_f1": 0.2303370786516854,
+        "low_f1_ci": {
+          "low": 0.16712871847431732,
+          "high": 0.296848490826593
+        },
+        "low_precision": 0.18636363636363637,
+        "low_recall": 0.3014705882352941,
+        "medium_f1": 0.4559088182363527,
+        "confusion": [
+          [
+            41,
+            74,
+            21
+          ],
+          [
+            150,
+            1140,
+            1107
+          ],
+          [
+            29,
+            1390,
+            10553
+          ]
+        ],
+        "detector": {
+          "threshold": 3.34,
+          "precision": 0.18636363636363637,
+          "recall": 0.3014705882352941,
+          "f1": 0.2303370786516854,
+          "flagged": 220
+        }
+      }
+    },
+    "H": {
+      "label": "H fine-tuned transformer",
+      "chosen_on": "out-of-fold predictions on train + validation",
+      "fixed": {
+        "cuts": [
+          3.0,
+          4.0
+        ],
+        "macro_f1": 0.5650937052080939,
+        "macro_f1_ci": {
+          "low": 0.5418025334954384,
+          "high": 0.5864856306152325
+        },
+        "low_f1": 0.33898305084745767,
+        "low_f1_ci": {
+          "low": 0.2726992143658811,
+          "high": 0.4000775193798445
+        },
+        "low_precision": 0.4,
+        "low_recall": 0.29411764705882354,
+        "medium_f1": 0.4717794862178886,
+        "confusion": [
+          [
+            40,
+            77,
+            19
+          ],
+          [
+            56,
+            1258,
+            1083
+          ],
+          [
+            4,
+            1601,
+            10367
+          ]
+        ],
+        "detector": {
+          "threshold": 3.0,
+          "precision": 0.4,
+          "recall": 0.29411764705882354,
+          "f1": 0.3389830508474576,
+          "flagged": 100
+        }
+      },
+      "tuned": {
+        "cuts": [
+          3.08,
+          3.96
+        ],
+        "macro_f1": 0.5655246469103575,
+        "macro_f1_ci": {
+          "low": 0.5408057501721205,
+          "high": 0.5882481646276723
+        },
+        "low_f1": 0.34749034749034746,
+        "low_f1_ci": {
+          "low": 0.2786778332145403,
+          "high": 0.4120207922514789
+        },
+        "low_precision": 0.36585365853658536,
+        "low_recall": 0.33088235294117646,
+        "medium_f1": 0.4473509199733984,
+        "confusion": [
+          [
+            45,
+            67,
+            24
+          ],
+          [
+            73,
+            1009,
+            1315
+          ],
+          [
+            5,
+            1038,
+            10929
+          ]
+        ],
+        "detector": {
+          "threshold": 3.08,
+          "precision": 0.36585365853658536,
+          "recall": 0.33088235294117646,
+          "f1": 0.3474903474903475,
+          "flagged": 123
+        }
+      }
+    }
+  },
+  "top_words_low": [
+    "disappointing",
+    "no",
+    "not",
+    "unpleasant",
+    "rubbery",
+    "fruity and",
+    "weak",
+    "worst",
+    "flat",
+    "too",
+    "strawberry earthy",
+    "but tasty",
+    "unfortunately",
+    "sour",
+    "horrible",
+    "disappointed",
+    "disappointment",
+    "taste too",
+    "albarino",
+    "tasting not",
+    "unbalanced",
+    "nice fruit",
+    "pineapple medium",
+    "dry lots",
+    "really excellent"
+  ],
+  "top_words_high": [
+    "delicious",
+    "great",
+    "not too",
+    "excellent",
+    "perfect",
+    "lovely",
+    "amazing",
+    "very good",
+    "wonderful",
+    "fantastic",
+    "beautiful",
+    "outstanding",
+    "complex",
+    "smooth",
+    "chocolate",
+    "very nice",
+    "balanced",
+    "awesome",
+    "long",
+    "delightful",
+    "top",
+    "full",
+    "favorite",
+    "love",
+    "superb"
+  ],
+  "all_experiments_rows": 83
+}
