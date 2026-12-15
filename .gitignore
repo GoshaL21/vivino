@@ -40,3 +40,10 @@ results/**/cv_assignments.jsonl
 results/**/cv_progress.json
 results/**/embedding_cache/
 artifacts/
+
+# Evaluation predictions (regenerate with run_evaluation.py fit)
+results/evaluation/predictions/
+
+# Data is distributed separately (see report Appendix B); never commit it
+data/*.jsonl
+data/context/*.csv

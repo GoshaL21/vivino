@@ -1,0 +1,80 @@
+{
+  "input_file": "data/wine_reviews_flat.jsonl",
+  "input_sha256": "3127d1d55d4d1f8d4f9447fcf93798c60d8eb99c228269a7efd1d2788e026802",
+  "seed": 42,
+  "bands": {
+    "low": "1 <= rating < 3",
+    "medium": "3 <= rating < 4",
+    "high": "4 <= rating <= 5"
+  },
+  "split_method": "wine_training.split_reviews: StratifiedGroupKFold(5) on review bands, groups = wines joined transitively when they share an identical normalized review; folds 2-4 train, 1 validation, 0 test.",
+  "rows": 72534,
+  "wines": 994,
+  "groups": 924,
+  "groups_with_several_wines": 40,
+  "wines_in_multi_wine_groups": 110,
+  "largest_group_wines": 22,
+  "wines_in_two_splits": [],
+  "splits": {
+    "train": {
+      "reviews": 43521,
+      "wines": 599,
+      "reviews_per_band": {
+        "low": 409,
+        "medium": 7190,
+        "high": 35922
+      },
+      "wines_with_at_least_one_review_in_band": {
+        "low": 240,
+        "medium": 576,
+        "high": 596
+      },
+      "wines_by_mean_review_rating_band": {
+        "low": 0,
+        "medium": 141,
+        "high": 458
+      },
+      "low_reviews_top5_wine_share": 0.081
+    },
+    "validation": {
+      "reviews": 14508,
+      "wines": 197,
+      "reviews_per_band": {
+        "low": 137,
+        "medium": 2396,
+        "high": 11975
+      },
+      "wines_with_at_least_one_review_in_band": {
+        "low": 81,
+        "medium": 190,
+        "high": 197
+      },
+      "wines_by_mean_review_rating_band": {
+        "low": 0,
+        "medium": 42,
+        "high": 155
+      },
+      "low_reviews_top5_wine_share": 0.19
+    },
+    "test": {
+      "reviews": 14505,
+      "wines": 198,
+      "reviews_per_band": {
+        "low": 136,
+        "medium": 2397,
+        "high": 11972
+      },
+      "wines_with_at_least_one_review_in_band": {
+        "low": 87,
+        "medium": 190,
+        "high": 196
+      },
+      "wines_by_mean_review_rating_band": {
+        "low": 0,
+        "medium": 49,
+        "high": 149
+      },
+      "low_reviews_top5_wine_share": 0.176
+    }
+  }
+}
