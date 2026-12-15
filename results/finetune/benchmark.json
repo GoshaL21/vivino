@@ -1,0 +1,70 @@
+{
+  "model": "distilroberta-base",
+  "device": "mps",
+  "machine": "arm64",
+  "torch": "2.15.0",
+  "rows": 72534,
+  "split_rows": {
+    "train": 43521,
+    "validation": 14508,
+    "test": 14505
+  },
+  "token_length_percentiles": {
+    "p50": 32.0,
+    "p75": 48.0,
+    "p90": 77.0,
+    "p95": 99.0,
+    "p99": 128.0,
+    "max": 383
+  },
+  "share_longer_than": {
+    "64": 0.14460804588193124,
+    "96": 0.05465023299418204,
+    "128": 0.009912592715140486,
+    "160": 0.00023437284583781399,
+    "192": 0.00012407974191413682,
+    "256": 2.7573275980919292e-05
+  },
+  "timings": [
+    {
+      "max_length": 128,
+      "batch": 16,
+      "train_step_s_median": 0.3789245830848813,
+      "train_step_s_mean": 0.3927019466133788,
+      "mean_padded_tokens": 107.72,
+      "train_epoch_min_on_train_split": 17.80903327891673,
+      "inference_batch64_s": 0.38742058305069804,
+      "inference_min_per_10k_reviews": 1.008907768361193
+    },
+    {
+      "max_length": 128,
+      "batch": 32,
+      "train_step_s_median": 0.7017210420453921,
+      "train_step_s_mean": 0.670599029972218,
+      "mean_padded_tokens": 118.64,
+      "train_epoch_min_on_train_split": 15.211421329869811,
+      "inference_batch64_s": 0.39339158398797736,
+      "inference_min_per_10k_reviews": 1.024457249968691
+    },
+    {
+      "max_length": 192,
+      "batch": 32,
+      "train_step_s_median": 0.7076116669923067,
+      "train_step_s_mean": 0.7101670766528696,
+      "mean_padded_tokens": 124.64,
+      "train_epoch_min_on_train_split": 16.108956522075925,
+      "inference_batch64_s": 0.44797520799329504,
+      "inference_min_per_10k_reviews": 1.1666021041492058
+    },
+    {
+      "max_length": 256,
+      "batch": 32,
+      "train_step_s_median": 0.707144083105959,
+      "train_step_s_mean": 0.7140211932500824,
+      "mean_padded_tokens": 124.72,
+      "train_epoch_min_on_train_split": 16.196380733556037,
+      "inference_batch64_s": 0.4630312499939464,
+      "inference_min_per_10k_reviews": 1.2058105468592355
+    }
+  ]
+}

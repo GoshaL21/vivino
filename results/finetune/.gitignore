@@ -1,0 +1,10 @@
+# Never commit weights, checkpoints or predictions (regenerate with finetune_transformer.py).
+predictions/
+models/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.npz
+*.npy
+*.log

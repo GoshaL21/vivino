@@ -1,0 +1,18 @@
+{
+  "folds": {
+    "held_out_rows": 58029,
+    "unique": 58029,
+    "covers_train_plus_validation_exactly_once": true,
+    "wines_shared_between_fold_train_and_held_out": 0,
+    "tfidf_folds_identical_to_transformer_folds": true
+  },
+  "error_analysis": {
+    "worst30_mean_words": 22.566666666666666,
+    "all_test_mean_words": 25.189520854877628,
+    "worst30_share_rating_below_3": 0.9666666666666667,
+    "worst30_share_overpredicted": 0.9666666666666667,
+    "low20_mean_prediction": 3.8229999999999995,
+    "low20_mean_reviewer_usual_score": 3.7255000000000003,
+    "test_mean_reviewer_usual_score": 3.878580489486384
+  }
+}
