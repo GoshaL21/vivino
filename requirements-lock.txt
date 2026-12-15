@@ -38,5 +38,4 @@ tokenizers==0.23.3
 tqdm==4.70.1
 truststore==0.10.5
 typing-extensions==4.16.0
-typst==0.15.2
 tzdata==2026.6

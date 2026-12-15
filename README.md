@@ -98,12 +98,13 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 .venv-ft/bin/python finetune_transformer.py folds
 .venv-ft/bin/python run_finetune_experiments.py   # stacking -> results/finetune_summary.md
 ```
 
-**5. Report (S8).**
+**5. Report figures and tables (S8).**
 
 ```bash
 python report/make_figures.py               # figures, Appendix A table, cut-point analysis
-python -c "import typst; typst.compile('report/report.typ', output='report/report.pdf')"
 ```
+
+The final `report/report.pdf` was written separately (LaTeX); its source is not part of this repository.
 
 ## Collecting the data (for reference)
 
@@ -121,7 +122,7 @@ bun run scrape      # scraper.js: up to 120 reviews per wine, checkpointed to da
 
 | Path | Contents |
 |---|---|
-| `report/` | report source (`report.typ`), PDF, figures and the figure script |
+| `report/` | final report (`report.pdf`), figures, tables and the figure script |
 | `clean_reviews.py`, `converter.py` | cleaning and flattening |
 | `wine_training.py`, `wine_regression.py`, `wine_experiments.py` | model definitions and the shared split |
 | `evaluation.py`, `run_evaluation.py` | shared metrics, wine-level bootstrap, multi-seed evaluation |
