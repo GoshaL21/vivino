@@ -6,7 +6,7 @@ cleaned them to 72,534 English reviews of 994 wines, and predicted each review's
 high ≥ 4) and as a number. We then measured how much the reviewer's usual
 scoring and the wine's average add.
 
-**Report:** [`report/report.pdf`](report/report.pdf) (13 pages). It describes
+**Report:** [`report/report.pdf`](report/report.pdf) (15 pages). It describes
 every step, the decisions behind it and all results; Appendix A lists every
 experiment.
 
@@ -19,17 +19,11 @@ experiment.
 
 ## Data
 
-The data is **not in this repository**. Download it separately:
-[download link]
+The dataset is not included in this repository; the scripts expect the raw file `wines_with_reviews.jsonl` in `data/` (see [`DATA_CARD.md`](DATA_CARD.md)).
 
-| File | Put it at | Needed for |
-|---|---|---|
-| `wines_with_reviews.jsonl` (raw reviews, 1,000 wines) | `data/` | everything |
-| `review_context.csv` (numeric reviewer and wine statistics, no identifiers) | `data/context/` | context and transformer stacking experiments |
-
-`data/cleaning_report.json` (counts only) is kept in the repository so the
-cleaning can be checked. [`DATA_CARD.md`](DATA_CARD.md) describes how the data
-was collected, cleaned and split.
+The context experiments also expect `data/context/review_context.csv` (numeric
+reviewer and wine statistics, no identifiers). `data/cleaning_report.json`
+(counts only) is kept in the repository so the cleaning can be checked.
 
 The raw scraper output contains usernames and user IDs, so it is not
 distributed. Reviews were collected once (October 2026) from Vivino's internal
@@ -104,7 +98,7 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 .venv-ft/bin/python finetune_transformer.py folds
 python report/make_figures.py               # figures, Appendix A table, cut-point analysis
 ```
 
-The final `report/report.pdf` was written separately (LaTeX); its source is not part of this repository.
+The final `report/report.pdf` was written separately in LaTeX; its source (`main.tex` and figures) is in [`report/latex/`](report/latex/).
 
 ## Collecting the data (for reference)
 
@@ -122,7 +116,7 @@ bun run scrape      # scraper.js: up to 120 reviews per wine, checkpointed to da
 
 | Path | Contents |
 |---|---|
-| `report/` | final report (`report.pdf`), figures, tables and the figure script |
+| `report/` | final report (`report.pdf`), its LaTeX source (`latex/`), figures, tables and the figure script |
 | `clean_reviews.py`, `converter.py` | cleaning and flattening |
 | `wine_training.py`, `wine_regression.py`, `wine_experiments.py` | model definitions and the shared split |
 | `evaluation.py`, `run_evaluation.py` | shared metrics, wine-level bootstrap, multi-seed evaluation |

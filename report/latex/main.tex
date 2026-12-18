@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.3cm,right=2.3cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\setlist{nosep,leftmargin=1.4em}
+\renewcommand{\topfraction}{0.85}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\graphicspath{{figures/}}
+\newcommand{\Rsq}{$R^2$}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{\textbf{Predicting wine ratings from Vivino reviews}\\[2pt]
+\large What the words, the reviewer and the wine each tell us about a star rating}
+\author{Martyna Czerniak \and Szymon Majdak \and Heorhii Lutsiv}
+\date{Advanced Data Mining \quad$\cdot$\quad December 2026\\[2pt]
+\small Code repository: \texttt{github.com/GoshaL21/vivino} (branch \texttt{report})}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We collected 105,610 reviews of 1,000 wines from Vivino, cleaned them down to 72,534 English reviews of 994 wines, and predicted each review's 1--5 star rating from its text, both as a three-band classification (low below 3, medium 3 to under 4, high 4 and above) and as regression. The data are heavily skewed: 82.5\% of reviews are high and only 0.94\% are low. Text-only TF-IDF models explain about 23\% of the rating variance (\Rsq{} = 0.23) and reach macro F1 0.52, which is barely above a careful baseline once uncertainty is measured with a wine-level bootstrap. A fine-tuned DistilRoBERTa raises text-only \Rsq{} to 0.31 and low-band F1 from 0.26 to 0.36. Adding how the reviewer usually rates and how the wine is rated elsewhere raises \Rsq{} to 0.46, which shows that a large part of a rating is personal scale rather than what the review says. Rare low ratings remain the main failure: many are neutral tasting notes or hedged comments whose text carries no verdict. Along the way two leakage problems, an accuracy trap and two diverging datasets forced changes in method; we describe each decision and its effect.
+\end{abstract}
+
+\section{Introduction}
+Course projects in previous years predicted rum ratings from scraped user opinions. We wanted the same kind of problem with a larger and messier dataset that we would build ourselves. Wine reviews suit this: every review on Vivino has a star rating chosen by the same person who wrote the text, so the label comes for free, and the language is specialised (tasting notes, grape names, faults) rather than generic sentiment.
+
+The project asks three questions. \textbf{(Q1)} How much of a star rating can be predicted from the review text alone? \textbf{(Q2)} Why do models fail on the rare low ratings, which are the most useful to detect? \textbf{(Q3)} How much do information about the reviewer and the wine, and a pretrained language model, add?
+
+The report follows the project in time. Sections~\ref{sec:source}--\ref{sec:dataset} describe how the data were chosen, collected and cleaned. Section~\ref{sec:text} covers the text-only models and the change in evaluation method they forced. Sections~\ref{sec:context} and~\ref{sec:transformer} add reviewer and wine context and a fine-tuned transformer. Section~\ref{sec:errors} analyses the errors, and Section~\ref{sec:conclusions} draws conclusions, including the difficulties we met. Appendix~A lists every experiment in one table.
+
+\section{Choosing a data source (October)}\label{sec:source}
+We first tried albumoftheyear.org and Discogs, and a few other review sites (Yelp and Fragrantica among them). Automated access to them was blocked, so we did not continue with any of them. Vivino was the first source where we could read reviews at a slow, fixed rate, and it has three properties we wanted: a numeric rating on every review, a mostly English community with many non-English reviews mixed in, and wine metadata (winery, region, vintage averages) that we later used as context.
+
+Two constraints shaped the rest of the project. First, Vivino's \code{robots.txt} disallows the \code{/reviews/} and \code{/users} pages; the review API path we used is not listed there, and we did not confirm the Terms of Service. We therefore kept the collection small, slow and one-off, stored no usernames, user IDs or avatars in any output, and do not redistribute the raw data. Second, whatever list of wines we chose would bias everything downstream, so the wine selection is the first limitation we report (Section~\ref{sec:limits}).
+
+\section{Data collection (milestone 1, 18 October)}\label{sec:collect}
+The pipeline is shown in Figure~\ref{fig:pipeline}. A Bun (JavaScript) script driven by Playwright first opened one Vivino Explore search result and followed its own ``Next'' links, collecting wine IDs (the list held 1,357 IDs, 357 of them duplicates, leaving 1,000 distinct wines). A second script opened the Vivino home page in a visible Chromium window and, from inside that page, requested \code{/api/wines/<id>/reviews} for each wine: 50 reviews per request, \code{language=en}, one request every 1.5\,s, a pause on HTTP 429 and 5xx (the server's \code{Retry-After} value, otherwise 30\,s and then 60\,s), and a hard stop on 401 or 403. Each finished wine was appended to an NDJSON checkpoint so that a crash never lost work. The full run took about one hour.
+
+We capped collection at 120 reviews per wine. Popular wines have tens of thousands of ratings, and without a cap a handful of them would dominate the data. The cap has a cost we come back to: the 120 reviews are the ones the endpoint returned first, not a random sample. The collection produced 105,610 reviews of 1,000 wines in one snapshot.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig01_pipeline.pdf}
+\caption{Project pipeline. Each box is a script in the repository; the numbers are row counts after the step.}\label{fig:pipeline}
+\end{figure}
+
+\section{Building the dataset (milestones 2--3, 2--23 November)}\label{sec:dataset}
+\subsection{A first version, and why we replaced it}
+The first dataset builder kept reviews whose Vivino \code{language} field was \code{en} (88,405 reviews) and labelled them with \textbf{tertiles}: a third of the reviews per class, which put the class boundaries at 4.0 and 4.2 stars. We dropped the tertile labels for two reasons. A 4.0-star review is a positive review on Vivino's scale, yet tertiles called it ``low''; and 37\% of all reviews sit at exactly 4.0, so a boundary there splits identical ratings into different classes. We switched to fixed, interpretable bands: \textbf{low} below 3 stars, \textbf{medium} 3 to under 4, \textbf{high} 4 and above. Ratings were never rescaled: they run from 1 to 5 in 0.1 steps.
+
+At the same time, two team members had built different cleaned files (one with emojis converted to words, one without) and the first experiments ran on different data and splits. Results from the two could not be compared. On 25 November we declared one dataset official (the one described below), documented it in a data card, and reran every model on it.
+
+\subsection{Cleaning}
+The official cleaning script applies the steps in Figure~\ref{fig:cleaning} in order; a review is counted at the first step that removes it. The hard part was choosing the rules, not running them.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig02_cleaning.pdf}
+\caption{(a) How 105,610 raw reviews became 72,534. (b) The languages most often detected among removed reviews.}\label{fig:cleaning}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Normalisation} (before any filter): HTML entities and markup, URLs and invisible characters are removed, line breaks and repeated whitespace collapsed, and Unicode normalised to NFC. Case, punctuation and numbers are kept because they carry tone (``TOO sweet!!'').
+\item \textbf{Emoji.} Reviews containing any emoji were dropped (7,105). Reviewers often use nose and tongue emojis as section markers for aroma and palate, and an earlier attempt to convert them to words mixed those markers with real words. Dropping them was the simpler choice; we checked that it does not bias the target (dropped reviews: mean 4.12 and 0.35\% low; kept: 4.10 and 0.94\% low).
+\item \textbf{Language.} Although we requested \code{language=en}, the endpoint returned many non-English reviews (Figure~\ref{fig:cleaning}b). We detected the language with Lingua \citep{lingua} over all of its languages, keeping only reviews it classified as English with a minimum relative distance of 0.05; 14,925 were another language and 4,115 uncertain.
+\item \textbf{Length.} Reviews with fewer than five words (6,432) such as ``Nice'', ``Good value'' carry almost no information and were removed.
+\item \textbf{Duplicates.} Identical normalised text with the same rating inside the same wine (5 cases).
+\end{itemize}
+The script records the SHA-256 of its input and every count, and rerunning it on the raw file reproduces the official file byte for byte.
+
+\subsection{What the data look like}
+Figure~\ref{fig:dist} shows the target. The skew is the defining property of the dataset: 82.5\% of reviews are high, 16.5\% medium and 0.94\% (682 reviews) low, with 52.8\% of all reviews at exactly 4.0 or 4.5. No wine has a mean review rating below 3, so low ratings are individual reviewers' disappointments spread over many wines (409 low training reviews come from 240 different wines), not a set of bad wines.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig03_rating_distribution.pdf}
+\caption{Distribution of the 72,534 review ratings, coloured by band. Ratings cluster at whole and half stars.}\label{fig:dist}
+\end{figure}
+
+\subsection{Splitting without leakage}
+Reviews of the same wine share vocabulary (grape, region, the wine's name), so a random review-level split would let a model recognise wines instead of reading opinions. We split by wine. We also found 40 groups of wines that share at least one identical review text (one group links 22 wines, apparently the same reviewer pasting the same note); wines are joined into one group whenever they share a text, so no text can appear on both sides of a split. The 924 resulting groups were divided with a stratified group 5-fold split (seed 42): three folds for training, one for validation and one for test. Table~\ref{tab:split} shows that every split has the same 0.94\% low rate.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Split & Reviews & Wines & Low & Medium & High & Wines with a low review\\
+\midrule
+Train & 43,521 & 599 & 409 & 7,190 & 35,922 & 240\\
+Validation & 14,508 & 197 & 137 & 2,396 & 11,975 & 81\\
+Test & 14,505 & 198 & 136 & 2,397 & 11,972 & 87\\
+\bottomrule
+\end{tabular}
+\caption{Reviews per band and split. With 136 low test reviews, one extra correct low prediction moves low recall by 0.7 points.}\label{tab:split}
+\end{table}
+
+\section{Text-only models (milestones 4--5, 24--25 November)}\label{sec:text}
+\subsection{First baselines and the accuracy trap}
+The first benchmark compared six classifiers on TF-IDF features (logistic regression, linear SVM, multinomial naive Bayes, histogram gradient boosting and random forest on SVD-reduced TF-IDF, and a majority-class dummy) and Ridge regression for the numeric rating. Its accuracy table was misleading: the best model by macro F1, class-weighted logistic regression, had accuracy 0.741, \textbf{below} the 0.825 that the dummy gets by always answering ``high'', while random forest and naive Bayes scored 0.83 accuracy by doing almost exactly that. From this point we stopped reporting accuracy and used macro F1 with per-class precision, recall and F1 for bands, and MAE, MAE per band, \Rsq{} and Spearman correlation for the rating.
+
+\subsection{Feature and imbalance experiments}
+A grouped 4-fold cross-validation on train + validation then compared 42 configurations (Appendix~A, stages S2--S4), each chosen without looking at the test split:
+\begin{itemize}
+\item \textbf{Character n-grams} (3--5 characters) next to word unigrams and bigrams, because reviews are full of misspellings (``descent'', ``furity'') and compounds.
+\item \textbf{Softer class weights.} Full inverse-frequency weights make the model predict ``low'' too often; square-root weights were better.
+\item \textbf{Contraction expansion and score masking.} 1,829 reviews state a score in the text (``4/5'', ``90 points''). We masked these with a placeholder token so the model cannot simply read the answer.
+\item \textbf{NB-SVM} \citep{wang2012}, a strong classic baseline for sentiment.
+\item \textbf{Frozen MiniLM sentence embeddings} \citep{reimers2019} as a cheap semantic representation.
+\item \textbf{Robust regression} (linear SVR with absolute loss) to reduce the pull of outliers.
+\end{itemize}
+
+\subsection{One evaluation for everything}\label{sec:eval}
+The first comparisons reported single numbers such as MAE 0.266 vs 0.264, and we could not tell whether such differences were real. We rewrote the evaluation so that every model passes through one function with the same metrics, then added two kinds of uncertainty. A \textbf{wine-level bootstrap} \citep{efron1993} resamples whole wine groups 2,000 times (reviews of one wine are correlated, so resampling single reviews would give intervals that are too narrow) and computes paired differences between models on the same resamples. \textbf{Repeated splits} rerun the full protocol on five split seeds. Hyperparameters stayed those chosen by cross-validation; each model is fitted on train, scored on validation, refitted on train + validation, and scored once on test.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig04_text_models.pdf}
+\caption{Text-only models on the test split: point estimate with 95\% wine-bootstrap interval (black = baseline), and the test value on four other split seeds (grey dots).}\label{fig:text}
+\end{figure}
+
+Figure~\ref{fig:text} changed several conclusions. Only one classifier, logistic regression on word + character TF-IDF with softer weights, beats the baseline beyond noise (macro F1 0.532 vs 0.498, paired difference $+0.035$ [$+0.019$, $+0.052$]). Linear SVM and MiniLM are indistinguishable from the baseline. Among regressors, Ridge and SVR differ by 0.001 stars, which is smaller than the 0.003 the split seed alone causes; we report them as tied.
+
+The earlier ``best low-rating model'', Ridge on MiniLM embeddings with class weights, also had to be taken apart. Figure~\ref{fig:tradeoff} separates the two ingredients: embeddings alone make the overall MAE worse (0.279 vs 0.266) and leave low-band MAE unchanged, and almost all of the gain on low reviews comes from the sample weighting, which lowers low-band MAE from 1.72 to 1.05 while doubling the overall MAE. Weighting moves a model along a trade-off; it does not make it better.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.92\linewidth]{fig05_mae_tradeoff.pdf}
+\caption{Overall MAE against MAE on low reviews (test). The two weighted models (bottom right) buy low-band accuracy with overall accuracy; adding context or a fine-tuned transformer (squares, diamonds) improves both.}\label{fig:tradeoff}
+\end{figure}
+
+\paragraph{Intermediate conclusion.} Text-only bag-of-words models plateau at \Rsq{} $\approx 0.2$ and macro F1 about 0.5, and low recall stays around 0.3 at best. Either the text does not contain the information, or these models cannot read it. The next two milestones test each explanation.
+
+\section{Beyond the words: reviewer and wine context (milestone 6, 6 December)}\label{sec:context}
+A star rating mixes what the reviewer thought of this bottle with how they use the scale: some people give 3.5 to a wine they liked, others 4.5. The raw API responses include each reviewer's lifetime number and sum of ratings and each vintage's rating count and average. We joined them to the official file (it carries no review ID, so we recovered it by matching text and rating in order within each wine; all 72,534 rows matched) and built two feature groups. The \textbf{reviewer} group is the reviewer's usual score (mean of their \emph{other} ratings, shrunk toward the training mean), the log number of other ratings, and a flag for reviewers with fewer than five. The \textbf{wine} group is the vintage average without the review, and its log count.
+
+\paragraph{Two leakage problems.} Both totals include the review being predicted, so every feature first removes it (leave-one-out). Without that step, for reviewers with at most four ratings, the ``usual score'' correlates 0.68 with the target; after it, 0.18. The second problem was subtler. A gradient-boosting model on the leave-one-out wine average reached validation \Rsq{} = 0.82, against 0.07 for Ridge. Within one vintage, the leave-one-out average differs between reviews only by the removed rating divided by the count, so trees can decode the target from the offset. Shuffling the values within each vintage dropped the boosted model to \Rsq{} = $-0.43$ and left Ridge unchanged, which confirmed the diagnosis. For tree models we use the vintage's displayed average instead, which is constant within a vintage (Vivino hides averages below 25 ratings, so one review contributes at most 4\% of it). We found both problems only because a result looked too good to be true.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig06_r2_families.pdf}
+\caption{Test \Rsq{} for all model families (95\% wine-bootstrap intervals). Blue: text only. Brown: with reviewer and/or wine context. Rows A--G are linear (Ridge); G-HGB and I--K are gradient-boosting stacks.}\label{fig:r2}
+\end{figure}
+
+Figure~\ref{fig:r2} answers Q3 for context. The reviewer's habits alone explain 14\% of the variance, and adding them to text raises \Rsq{} from 0.230 to 0.331 ($+0.101$ [$+0.090$, $+0.113$]); the wine adds a further 0.030. A boosted stack of out-of-fold text predictions and context reaches 0.388. Macro F1 rises only modestly (0.516 to 0.543), because the gain is concentrated in the medium band (medium MAE 0.396 to 0.349), while low-band F1 stays at 0.26--0.27: knowing that someone usually rates 3.8 says little about the rare bottle they rate 1.5.
+
+We also tried predicting the \textbf{deviation} from the reviewer's usual score from text and adding the usual score back. It was worse (\Rsq{} 0.277 vs 0.331), probably because fixing the weight of the usual score at 1 over-trusts it; the linear model in E learns that weight instead.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.62\linewidth]{fig07_reviewer_gain.pdf}
+\caption{Gain in test \Rsq{} from adding reviewer features, by how many other ratings the reviewer has. Small buckets have wide intervals.}\label{fig:gain}
+\end{figure}
+
+Figure~\ref{fig:gain} shows that the gain is largest for reviewers with very little history. For those with no other ratings the usual score falls back to the training mean, so the gain comes from the ``new reviewer'' flag: new reviewers rate higher on average (4.40 vs 4.07).
+
+These features are \textbf{metadata}: they are known at prediction time for an existing reviewer and wine, but they are not text, and the reviewer statistics are a snapshot from October 2026 rather than the reviewer's history at the time of the review. 58\% of test reviews are by reviewers who also have a training review (the split is by wine, not by reviewer). We therefore report context models separately from text-only models throughout.
+
+\section{A fine-tuned transformer (milestone 7, 6 December)}\label{sec:transformer}
+Frozen MiniLM embeddings had not helped (Section~\ref{sec:eval}), but they were trained for sentence similarity, not for the intensity of an opinion. Bag-of-words models, for their part, cannot tell ``not bad'' from ``bad''. We therefore fine-tuned DistilRoBERTa \citep{sanh2019,liu2019}, small enough to train on a laptop, with a single regression output on the standardised rating and mean squared error loss. The 99th percentile of review length is 128 tokens, so we truncated at 160 (0.02\% of reviews affected). Training ran on an Apple M3 GPU (PyTorch MPS backend).
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig08_lr_tuning.pdf}
+\caption{Validation MAE and low-band F1 for three learning rates over three epochs (model trained on the training split).}\label{fig:lr}
+\end{figure}
+
+Figure~\ref{fig:lr} shows the tuning. The three best settings were within 0.002 validation MAE; we broke the tie by validation low-band F1 and chose $2\times10^{-5}$ for two epochs (the setting chosen by MAE alone would have been $3\times10^{-5}$). Compute was the limit: a benchmark epoch took 15--18 minutes, thermal throttling slowed epochs from 7 to 13 minutes, and the tuning run took 108 minutes. This limited the grid to three learning rates and three epochs.
+
+To combine the transformer with context without leakage, we retrained it five times (112 minutes in total) in a 5-fold split of train + validation grouped by wine. Every development review then has a prediction from a model that never saw its wine, and those out-of-fold predictions train the gradient-boosting stackers. Test predictions are the mean of the five fold models.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabular}{@{}l@{\hskip 5pt}p{5.0cm}rrrrr@{}}
+\toprule
+ID & Model & \Rsq{} [95\% CI] & MAE & Low MAE & Macro F1 & Low F1\\
+\midrule
+A & Dummy (mean / majority) & $-0.002$ & 0.295 & 1.98 & 0.301 & 0.00\\
+B & Word + char TF-IDF (Ridge / LogReg) & 0.230 [0.211, 0.244] & 0.267 & 1.62 & 0.516 & 0.26\\
+E & B + reviewer & 0.331 [0.310, 0.349] & 0.250 & 1.53 & 0.543 & 0.27\\
+G-HGB & B + reviewer + wine, boosted stack & 0.388 [0.365, 0.408] & 0.232 & 1.41 & 0.550 & 0.27\\
+H & Fine-tuned DistilRoBERTa (text only) & 0.312 [0.287, 0.334] & 0.255 & 1.29 & 0.560 & 0.36\\
+I & H + reviewer (boosted stack) & 0.409 [0.386, 0.428] & 0.236 & 1.21 & 0.598 & 0.39\\
+J & H + reviewer + wine & \textbf{0.456} [0.433, 0.474] & \textbf{0.221} & \textbf{1.19} & 0.596 & 0.36\\
+K & J + TF-IDF prediction & 0.455 [0.431, 0.472] & 0.221 & 1.20 & \textbf{0.600} & 0.37\\
+\bottomrule
+\end{tabular}
+\caption{Main results on the test split (14,505 reviews, scored once). Macro F1 and low F1 come from the band classifier of each row (LogReg for B and E, gradient boosting for the stacks). All rows are in Appendix~A.}\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} answers Q1 and the second half of Q3. Text alone, read by a fine-tuned transformer, explains 31\% of the variance instead of 23\% ($+0.082$ [$+0.066$, $+0.098$] over B), and low-band F1 rises from 0.26 to 0.36. Context adds more on top of the transformer than on top of TF-IDF (J $-$ E = $+0.125$ \Rsq{}). Once the transformer is in the model, TF-IDF adds nothing (K = J): the transformer already captures what the bag of words sees, so we keep the simpler model J as our main one. A control shuffled the transformer predictions within each wine on validation; the stacks' \Rsq{} fell by 0.29--0.49, so they rely on per-review text rather than on the wine.
+
+\section{Where and why the models fail}\label{sec:errors}
+\subsection{Confusions between bands}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig09_confusion.pdf}
+\caption{Row-normalised confusion matrices on the test split (counts in brackets).}\label{fig:conf}
+\end{figure}
+Figure~\ref{fig:conf} shows the same pattern for every model. High reviews are recognised (recall 0.89--0.91). Medium is the confusion zone: a 3.8-star review and a 4.0-star review are written in the same words, and 45--59\% of medium reviews are predicted high. Low reviews are split three ways: the TF-IDF classifier finds 29\% of them, the context stack 42\% (at the price of many medium reviews called low), and the transformer 33\%.
+
+\subsection{Regression to the middle, and choosing the cut points}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig10_cutpoints.pdf}
+\caption{(a) The transformer's predictions for each true band, with the fixed cuts (dashed) and the cuts chosen on development data (blue). (b) Macro F1 when a regression output is turned into bands with the fixed or the chosen cuts; intervals are 95\% wine-bootstrap.}\label{fig:cuts}
+\end{figure}
+Regression models trained with squared error on a skewed target predict values close to the mean: the transformer's test predictions have a standard deviation of 0.25 stars against 0.43 for the true ratings, and only 100 of 14,505 predictions fall below 3 (Figure~\ref{fig:cuts}a). Cutting such predictions at the nominal 3 and 4 labels almost nothing as low. We therefore tested an \textbf{ordinal} view: treat the predicted number as a ranking, and choose the two cut points that maximise macro F1 on data the test never touches (validation predictions for the Ridge models, out-of-fold development predictions for the transformer), then apply them once to test.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccrr@{}}
+\toprule
+Model (regression output) & Cuts & F1 at 3/4 & F1 at chosen cuts [95\% CI] & Low P / R & Low F1\\
+\midrule
+B TF-IDF Ridge & 3.56 / 3.92 & 0.433 & 0.496 [0.474, 0.520] & 0.19 / 0.29 & 0.23\\
+E TF-IDF + reviewer Ridge & 3.42 / 3.92 & 0.455 & 0.530 [0.506, 0.555] & 0.25 / 0.24 & 0.24\\
+G-HGB stack & 3.34 / 3.94 & 0.499 & 0.526 [0.503, 0.551] & 0.19 / 0.30 & 0.23\\
+H fine-tuned transformer & 3.08 / 3.96 & 0.565 & 0.566 [0.541, 0.588] & 0.37 / 0.33 & 0.35\\
+\bottomrule
+\end{tabular}
+\caption{Ordinal cut points chosen before test. Low precision and recall are for the low band under the chosen cuts.}\label{tab:cuts}
+\end{table}
+
+Table~\ref{tab:cuts} shows that the cut points matter for the compressed linear models: Ridge on TF-IDF goes from 0.433 to 0.496 macro F1 and becomes as good as a dedicated classifier, at the cost of medium-band F1 (0.435 to 0.366). The transformer's predictions are already spread enough that 3/4 is close to optimal (0.565 vs 0.566). The low-band cut is also a \textbf{low-versus-rest detector}: the transformer flags 123 test reviews below 3.08 stars, of which 37\% are truly low, and finds 33\% of all low reviews. Figure~\ref{fig:pr} shows the full precision--recall trade-off. Average precision is 0.29 for the transformer against 0.19--0.20 for TF-IDF and the context stack, and 0.009 for random guessing; ranking by the model puts low reviews near the top about 30 times more often than chance, but most flagged reviews are still not low.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.43\linewidth}
+\centering\includegraphics[width=\linewidth]{fig11_pr_curves.pdf}
+\captionof{figure}{Precision--recall curves for finding low reviews on the test split.}\label{fig:pr}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\linewidth}
+\centering\scriptsize
+\begin{tabular}{@{}cp{5.6cm}@{}}
+\toprule
+Rating & Review text (prediction of H)\\
+\midrule
+1.0 & chocolate oak vanilla plum leather blackcurrant jam coffee tobacco smoke (4.21)\\
+1.0 & Malbec creates a soil like aftertaste (4.08)\\
+1.0 & A descent version of this favorite grape. Quite salty, mineral and rocky. \ldots{} Quite refreshing! (4.05)\\
+1.0 & Not had a dessert wine before but way to sweet for me. Others in our group loved it however (3.55)\\
+1.0 & I remember this wine better at expo, something may have been wrong with this bottle (3.50)\\
+2.0 & Fruity, easy drinking with hot weather and salads (4.09)\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Low-rated test reviews that the transformer misses badly.}\label{tab:missed}
+\end{minipage}
+\end{figure}
+
+\subsection{Reading the errors}
+We read the 30 largest test errors of the transformer and the 20 worst-missed low reviews (examples in Table~\ref{tab:missed}). 29 of the 30 largest errors are low ratings predicted far too high; the remaining one is a 5-star review predicted at 3.18. Table~\ref{tab:errcats} gives our hand classification of the 30, and they fall into these groups:
+\begin{enumerate}
+\item \textbf{Neutral tasting notes} rated 1--2.5, such as a list of aromas. The text contains no verdict, so the model predicts a typical rating.
+\item \textbf{Clear negatives that were still predicted too high}, for example ``Tasted like burnt tires''.
+\item \textbf{Positive or mixed wording with a low rating} (``Quite refreshing!'' at 1 star). These look like slips of the rating scale; no text model can recover them.
+\item \textbf{Hedged negatives} (``way too sweet for me, others loved it''). The model moves in the right direction but stops at 3.1--3.7.
+\item \textbf{Sarcasm or humour}, \textbf{off-topic or anecdotal text} with no judgement of the wine, and \textbf{suspected faulty bottles}, where the reviewer rates the bottle and not the wine.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Category (30 largest errors) & Count & Example\\
+\midrule
+Neutral tasting note & 7 & ``leather earthy cherry red fruit''\\
+Clear negative predicted too high & 6 & ``Tasted like burnt tires''\\
+Positive or mixed wording & 5 & ``\ldots{} very good wine! \ldots{} big fan!'' (2.5 stars)\\
+Hedged negative & 4 & ``Not sure if my review is fair \ldots{} undrinkable''\\
+Sarcasm or humour & 3 & a joke about the wine being plain water\\
+Off-topic & 2 & a review about who ordered the bottle\\
+Faulty bottle & 2 & ``something may have been wrong with this bottle''\\
+High rating predicted too low & 1 & --\\
+\bottomrule
+\end{tabular}
+\caption{Hand classification of the 30 largest transformer errors. We did not classify all 682 low reviews, so these counts illustrate the failure modes and are not a full measurement.}\label{tab:errcats}
+\end{table}
+
+Sarcasm is thus only a small part of the story (3 of 30); the larger groups are neutral or hedged text with no verdict. The reviewers behind the worst misses are somewhat harsher than average (usual score 3.73 vs 3.88), and their reviews are barely shorter (22.6 vs 25.2 words), so short text is not the main cause. Figure~\ref{fig:coef} shows what the TF-IDF classifier relies on. The strongest evidence for a low rating is sensible (``disappointing'', ``unpleasant'', ``rubbery'', ``flat'', ``sour'', ``horrible''), but further down the list come phrases such as ``strawberry earthy'' and ``albarino'', a sign of fitting noise with only 409 low training reviews.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{fig12_coefficients.pdf}
+\caption{Largest logistic-regression coefficients for the low and high bands (word unigrams and bigrams, fitted on the training split).}\label{fig:coef}
+\end{figure}
+
+\subsection{What the errors say about the data, and what we did about it}
+The errors point at the labels and the information available, not at a model that could simply be trained harder. A large share of low ratings is not expressed in the text at all, and some are likely mistakes. The dataset is also extremely imbalanced, so the rare class has few examples and wide uncertainty. During the project we addressed this in four ways, each measured against the baseline: class weighting (moves along a trade-off, Figure~\ref{fig:tradeoff}), reviewer and wine context (helps the medium band, not the low band), a fine-tuned transformer (the only change that clearly improved low-band F1), and chosen cut points (fix the compression of linear regressors). Remaining ideas are listed in Section~\ref{sec:future}.
+
+\clearpage
+\section{Conclusions}\label{sec:conclusions}
+\subsection{Intermediate conclusions: decisions and their results}
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}p{6.2cm}p{9.2cm}@{}}
+\toprule
+Decision (why) & Result\\
+\midrule
+Fixed bands instead of tertiles (tertiles called a 4-star review ``low'') & Interpretable classes; low becomes a 0.94\% minority, which shaped all later work.\\
+Lingua instead of the API language flag (the flag let non-English through) & 18\% of raw reviews removed as non-English or uncertain; byte-reproducible cleaning.\\
+Wine-level grouped split (wine names and pasted notes would leak) & No wine or identical text in two splits; slightly lower but honest scores.\\
+Macro F1 instead of accuracy (the dummy reaches 0.825) & The model with the lowest accuracy (0.741) had the best macro F1.\\
+Wine bootstrap and five split seeds (differences of 0.002 looked meaningful) & Ridge vs SVR and MiniLM vs baseline became ties; one classifier remained a real gain.\\
+Separating MiniLM from weighting & The low-rating gain came from weighting, which costs overall accuracy.\\
+Leave-one-out context and a permutation test (totals include the target) & Two leaks found and removed; context adds $+0.10$ to $+0.13$ \Rsq{}.\\
+Fine-tuned transformer with out-of-fold stacking & Best text-only model (\Rsq{} 0.31, low F1 0.36) and best overall (\Rsq{} 0.46).\\
+Ordinal cut points chosen on development data & $+0.06$ to $+0.08$ macro F1 for linear regressors; no change for the transformer.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Final conclusions}
+\textbf{About the approaches.} A classic TF-IDF model explains 23\% of the variation in ratings (\Rsq{} 0.23, macro F1 0.50). Our best model, a fine-tuned DistilRoBERTa combined with reviewer and wine information, explains 46\% (\Rsq{} 0.456), misses by 0.22 stars on average and reaches macro F1 0.60; it also lifts the F1 of the rare low class from 0.26 to 0.36--0.39. Two things made the difference: a model that reads language (negation, hedging) instead of counting words, and knowing who is writing, because a reviewer who usually gives 4.5 and one who usually gives 3.5 can say the same thing. Almost everything else (SVMs, NB-SVM, frozen embeddings, class weights, a deviation target, TF-IDF on top of the transformer) gave no gain or only a trade-off. Finally, the evaluation itself was where most of our decisions came from: an accuracy trap, two leaks and several ``improvements'' that were noise would each have produced a wrong conclusion.
+
+\textbf{About the data.} A large dataset is not a large amount of information. A star rating is only partly a statement about the wine: words, reviewer habits and the wine together explain at most 46\% of its variance, and we believe most of the rest is noise such as mood, 0.1-step rounding and facts the review never states. The scale is used very unevenly (37\% of ratings are exactly 4.0, 82.5\% are high), so the class we care about most, with 0.94\% of the reviews and only 136 in the test set, has the least data. Many of these low ratings carry no signal in the text: 29 of the 30 largest errors are low ratings predicted too high, from neutral tasting notes, hedged negatives, positive wording with a bad rating, humour and faulty bottles. This human factor also explains why models shrink toward the average (standard deviation 0.25 against 0.43; fewer than 100 predictions below 3 stars). More reviews of the same kind would help only a little; more low-rated reviews would help more.
+
+\subsection{Difficulties and what we learned}
+\textbf{The scraper was the hardest engineering part.} Four sites blocked us, we chose not to bypass any block, and Vivino offered no ready dataset. We built the scraper ourselves, with slow requests, back-off on errors, an immediate stop on 401 or 403, a cap of 120 reviews per wine and checkpoints, and tested the rules on 1,000 wines. Deciding the cleaning rules was almost as hard as writing them: 31\% of the collected reviews were removed.
+\textbf{Two leaks} would have made our context models look far better than they are; we found them only because a score looked too good.
+\textbf{Teamwork:} for a while two dataset versions (88,405 and 72,534 reviews) and three slightly different text-only macro F1 values existed (0.522, 0.532, 0.516), until we froze one dataset and one shared evaluation module. We should have done that in week 1.
+\textbf{Compute:} fine-tuning on a laptop took hours (tuning 108 minutes, five folds 112 minutes), so experiments had to be planned.
+
+In our own words: \emph{the scraper author} learned that respecting a site's limits (slow requests, stop on 403) is part of the engineering, not an obstacle; \emph{the author of the transformer} that fine-tuning a language model on a laptop is possible but takes hours and needs planned experiments; \emph{the author of the evaluation} to distrust any number that looks too good and to check for leaks first.
+
+\subsection{Limitations}\label{sec:limits}
+The wines come from one Explore query, so they are not representative of Vivino; the reviews are the first 120 the endpoint returned, not a random sample; everything is one snapshot from October 2026. Emoji and very short reviews are excluded, so the results do not cover them. With 136 low test reviews, low-band metrics have intervals of about $\pm0.07$. The transformer was trained with one seed, and its confidence intervals cover test sampling but not training variance. The context features are metadata, and reviewers appear on both sides of the wine-level split. We did not confirm Vivino's Terms of Service and do not redistribute the raw responses.
+
+\subsection{Future work}\label{sec:future}
+\begin{itemize}
+\item \textbf{Use the reviews we removed.} 19,040 non-English or uncertain reviews were dropped; a multilingual transformer could use them and would add low-rated examples where they are scarcest.
+\item \textbf{More low ratings.} Collect additional low-rated reviews and keep the test set natural.
+\item \textbf{Model the reviewer properly.} Use the reviewer's history before each review instead of a snapshot, and test a reviewer-level split.
+\item \textbf{Ordinal objectives} for the transformer (for example cumulative-link heads), instead of choosing cut points after training; \textbf{several seeds}, and a larger model if compute allows.
+\item \textbf{Aspect structure and label noise.} Use the removed emoji section markers (aroma, palate) to split reviews into aspects, and flag reviews whose text and rating disagree strongly for checking or down-weighting.
+\end{itemize}
+
+\begin{thebibliography}{9}\small
+\bibitem[Wang and Manning(2012)]{wang2012} S.~Wang, C.~D.~Manning. Baselines and bigrams: simple, good sentiment and topic classification. \emph{ACL}, 2012.
+\bibitem[Reimers and Gurevych(2019)]{reimers2019} N.~Reimers, I.~Gurevych. Sentence-BERT: sentence embeddings using Siamese BERT-networks. \emph{EMNLP}, 2019.
+\bibitem[Sanh et~al.(2019)]{sanh2019} V.~Sanh, L.~Debut, J.~Chaumond, T.~Wolf. DistilBERT, a distilled version of BERT. \emph{arXiv:1910.01108}, 2019.
+\bibitem[Liu et~al.(2019)]{liu2019} Y.~Liu et al. RoBERTa: a robustly optimized BERT pretraining approach. \emph{arXiv:1907.11692}, 2019.
+\bibitem[Efron and Tibshirani(1993)]{efron1993} B.~Efron, R.~Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem[Stahl(2022)]{lingua} P.~Stahl. Lingua: natural language detection library for Python (\texttt{lingua-py}).
+\bibitem[Pedregosa et~al.(2011)]{sklearn} F.~Pedregosa et al. Scikit-learn: machine learning in Python. \emph{JMLR} 12, 2011.
+\end{thebibliography}
+\clearpage
+\appendix
+\section*{Appendix A \quad All experiments (master summary table)}
+\addcontentsline{toc}{section}{Appendix A}
+Every configuration run in the project, in chronological order of the stages. The last column group says which data the numbers come from: early single-split test runs (S1), development cross-validation means that were used only for selection (S2--S4, ``dev CV''), or the official test split (S5--S8). Macro F1 and low F1 refer to the band classifier, or for S5 regression rows to the rating cut at 3 and 4. Empty cells: metric not applicable or not recorded. Row-level numbers come from \code{report/tables/all\_experiments.csv}, generated by \code{report/make\_figures.py} from the result files.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{longtable}{@{}l p{6.0cm} l l rrrrr@{}}
+\toprule
+Stage & Model (features) & Target & Data & F1 & Low F1 & MAE & Low MAE & \Rsq{}\\
+\midrule
+\endfirsthead
+\toprule
+Stage & Model (features) & Target & Data & F1 & Low F1 & MAE & Low MAE & \Rsq{}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+S1 & dummy (text statistics ignored) & band & test & 0.301 & 0.000 &  &  & \\
+S1 & logreg l2, TF-IDF + standardised text stats & band & test & 0.504 & 0.247 &  &  & \\
+S1 & linear SVC, TF-IDF & band & test & 0.443 & 0.084 &  &  & \\
+S1 & multinomial NB, TF-IDF (non-negative) & band & test & 0.324 & 0.000 &  &  & \\
+S1 & hist. gradient boosting, TF-IDF$\to$SVD + text stats & band & test & 0.447 & 0.105 &  &  & \\
+S1 & random forest, TF-IDF$\to$SVD + text stats & band & test & 0.307 & 0.000 &  &  & \\
+S1 & dummy mean (constant training mean) & rating & test &  &  & 0.296 & 1.986 & $-$0.002\\
+S1 & dummy median (constant training median) & rating & test &  &  & 0.291 & 1.890 & $-$0.069\\
+S1 & ridge, TF-IDF & rating & test &  &  & 0.267 & 1.747 & 0.202\\
+S1 & ridge, TF-IDF + text stats & rating & test &  &  & 0.266 & 1.743 & 0.206\\
+\midrule
+S2 & majority, word & band & dev CV & 0.301 & 0.000 &  &  & \\
+S2 & median, word & rating & dev CV &  &  & 0.274 & 1.848 & $-$0.050\\
+S2 & baseline logreg, word + stats & band & dev CV & 0.486 & 0.213 &  &  & \\
+S2 & logreg word & band & dev CV & 0.484 & 0.213 &  &  & \\
+S2 & logreg char, C 0.3, word + char & band & dev CV & 0.476 & 0.194 &  &  & \\
+S2 & logreg char, C 1.0, word + char & band & dev CV & 0.486 & 0.215 &  &  & \\
+S2 & logreg char, C 3.0, word + char & band & dev CV & 0.485 & 0.225 &  &  & \\
+S2 & logreg char, softer weights, word + char & band & dev CV & 0.501 & 0.218 &  &  & \\
+S2 & logreg prepared text, power 0.5 & band & dev CV & 0.500 & 0.217 &  &  & \\
+S2 & logreg prepared text, power 1.0 & band & dev CV & 0.483 & 0.212 &  &  & \\
+S2 & SVC char, word + char & band & dev CV & 0.470 & 0.165 &  &  & \\
+S2 & complement NB, alpha 0.1, word & band & dev CV & 0.434 & 0.053 &  &  & \\
+S2 & complement NB, alpha 1.0, word & band & dev CV & 0.409 & 0.035 &  &  & \\
+S2 & NB-SVM unbalanced, word & band & dev CV & 0.411 & 0.080 &  &  & \\
+S2 & NB-SVM balanced, word & band & dev CV & 0.457 & 0.125 &  &  & \\
+S2 & baseline ridge, word & rating & dev CV &  &  & 0.260 & 1.702 & 0.192\\
+S2 & ridge char, alpha 1, word + char & rating & dev CV &  &  & 0.274 & 1.535 & 0.176\\
+S2 & ridge word + char, weight power 0.0 & rating & dev CV &  &  & 0.259 & 1.694 & 0.199\\
+S2 & ridge word + char, weight power 0.5 & rating & dev CV &  &  & 0.294 & 1.320 & 0.082\\
+S2 & ridge word + char, weight power 1.0 & rating & dev CV &  &  & 0.388 & 1.004 & $-$0.451\\
+S2 & ridge prepared text, weight power 0.0 & rating & dev CV &  &  & 0.259 & 1.690 & 0.199\\
+S2 & ridge prepared text, weight power 0.5 & rating & dev CV &  &  & 0.294 & 1.312 & 0.081\\
+S2 & ridge prepared text, weight power 1.0 & rating & dev CV &  &  & 0.388 & 0.999 & $-$0.450\\
+\midrule
+S3 & MiniLM logreg, C 0.3, power 0.5 & band & dev CV & 0.465 & 0.227 &  &  & \\
+S3 & MiniLM logreg, C 0.3, power 1.0 & band & dev CV & 0.395 & 0.103 &  &  & \\
+S3 & MiniLM logreg, C 1.0, power 0.5 & band & dev CV & 0.473 & 0.234 &  &  & \\
+S3 & MiniLM logreg, C 1.0, power 1.0 & band & dev CV & 0.392 & 0.101 &  &  & \\
+S3 & MiniLM logreg, C 3.0, power 0.5 & band & dev CV & 0.474 & 0.233 &  &  & \\
+S3 & MiniLM logreg, C 3.0, power 1.0 & band & dev CV & 0.394 & 0.102 &  &  & \\
+S3 & MiniLM ridge, alpha 1 & rating & dev CV &  &  & 0.271 & 1.666 & 0.156\\
+S3 & MiniLM ridge, alpha 10 & rating & dev CV &  &  & 0.269 & 1.699 & 0.152\\
+S3 & MiniLM ridge, alpha 100 & rating & dev CV &  &  & 0.269 & 1.790 & 0.122\\
+S3 & MiniLM ridge weighted, power 0.5 & rating & dev CV &  &  & 0.324 & 1.246 & $-$0.073\\
+S3 & MiniLM ridge weighted, power 1.0 & rating & dev CV &  &  & 0.518 & 0.767 & $-$1.409\\
+\midrule
+S4 & SVR word, C 0.1 & rating & dev CV &  &  & 0.259 & 1.751 & 0.172\\
+S4 & SVR word, C 1.0 & rating & dev CV &  &  & 0.302 & 1.607 & 0.040\\
+S4 & SVR word + char, C 0.1 & rating & dev CV &  &  & 0.258 & 1.749 & 0.179\\
+S4 & SVR word + char, C 1.0 & rating & dev CV &  &  & 0.296 & 1.612 & 0.067\\
+S4 & SVR char, epsilon 0.1 & rating & dev CV &  &  & 0.290 & 1.595 & 0.099\\
+S4 & boosting on MiniLM, squared error & rating & dev CV &  &  & 0.271 & 1.703 & 0.127\\
+S4 & boosting on MiniLM, absolute error & rating & dev CV &  &  & 0.272 & 1.852 & $-$0.013\\
+S4 & boosting on MiniLM, balanced & rating & dev CV &  &  & 0.446 & 1.029 & $-$0.933\\
+\midrule
+S5 & majority, word & band & test & 0.301 & 0.000 &  &  & \\
+S5 & logreg, TF-IDF + stats & band & test & 0.498 & 0.231 &  &  & \\
+S5 & logreg word + char, softer weights & band & test & 0.532 & 0.291 &  &  & \\
+S5 & linear SVC, word + char & band & test & 0.495 & 0.223 &  &  & \\
+S5 & complement NB, word & band & test & 0.437 & 0.045 &  &  & \\
+S5 & NB-SVM, word & band & test & 0.459 & 0.111 &  &  & \\
+S5 & logreg, MiniLM & band & test & 0.481 & 0.239 &  &  & \\
+S5 & median, word & rating & test & 0.301 & 0.000 & 0.291 & 1.890 & $-$0.069\\
+S5 & ridge TF-IDF, word & rating & test & 0.432 & 0.000 & 0.266 & 1.720 & 0.211\\
+S5 & ridge word + char & rating & test & 0.434 & 0.000 & 0.264 & 1.710 & 0.219\\
+S5 & ridge word + char, weighted & rating & test & 0.363 & 0.238 & 0.395 & 1.054 & $-$0.437\\
+S5 & ridge MiniLM & rating & test & 0.407 & 0.000 & 0.279 & 1.738 & 0.155\\
+S5 & ridge MiniLM, weighted & rating & test & 0.271 & 0.153 & 0.535 & 0.856 & $-$1.443\\
+S5 & SVR word + char & rating & test & 0.427 & 0.000 & 0.264 & 1.763 & 0.198\\
+\midrule
+S6 & A: dummy (mean / majority) & both & test & 0.301 & 0.000 & 0.295 & 1.984 & $-$0.002\\
+S6 & B: word + char TF-IDF & both & test & 0.516 & 0.262 & 0.267 & 1.616 & 0.230\\
+S6 & C: reviewer features only & both & test & 0.371 & 0.051 & 0.276 & 1.884 & 0.139\\
+S6 & D: wine features only & both & test & 0.319 & 0.000 & 0.274 & 1.977 & 0.081\\
+S6 & E: TF-IDF + reviewer & both & test & 0.543 & 0.268 & 0.250 & 1.534 & 0.331\\
+S6 & F: TF-IDF + wine & both & test & 0.495 & 0.188 & 0.255 & 1.615 & 0.274\\
+S6 & G: TF-IDF + reviewer + wine & both & test & 0.544 & 0.265 & 0.241 & 1.541 & 0.361\\
+S6 & G-HGB: boosted stack, OOF text + reviewer + wine & both & test & 0.550 & 0.273 & 0.232 & 1.405 & 0.388\\
+S6 & Dev: text predicts $y-$ reviewer mean & both & test & 0.434 & 0.027 & 0.264 & 1.540 & 0.277\\
+\midrule
+S7 & H: fine-tuned DistilRoBERTa (text) & both & test & 0.560 & 0.362 & 0.255 & 1.288 & 0.312\\
+S7 & I: boosted stack, H + reviewer & both & test & 0.598 & 0.392 & 0.236 & 1.214 & 0.409\\
+S7 & J: boosted stack, H + reviewer + wine & both & test & 0.596 & 0.358 & 0.221 & 1.192 & 0.456\\
+S7 & K: boosted stack, J + TF-IDF prediction & both & test & 0.600 & 0.371 & 0.221 & 1.199 & 0.455\\
+\midrule
+S8 & B + tuned cuts (3.56 / 3.92) & band & test & 0.496 & 0.231 &  &  & \\
+S8 & E + tuned cuts (3.42 / 3.92) & band & test & 0.530 & 0.244 &  &  & \\
+S8 & G-HGB + tuned cuts (3.34 / 3.94) & band & test & 0.526 & 0.230 &  &  & \\
+S8 & H + tuned cuts (3.08 / 3.96) & band & test & 0.566 & 0.347 &  &  & \\
+\end{longtable}\endgroup
+
+\section*{Appendix B \quad Reproducing the results}
+\addcontentsline{toc}{section}{Appendix B}
+\textbf{Data.} The dataset is not part of the submission and the repository contains no data (\code{data/} is ignored). The scripts expect the raw file \code{wines\_with\_reviews.jsonl} in \code{data/} and the reviewer and vintage context file \code{review\_context.csv} in \code{data/context/}.
+
+\textbf{Environment.} Python 3.12 on macOS (Apple M3); \code{requirements-lock.txt} pins every package for cleaning and classical models, \code{requirements-finetune.txt} for the transformer. Classical models use scikit-learn~\citep{sklearn}.
+
+\medskip
+\begin{tabular}{@{}p{5.3cm}p{10cm}@{}}
+\toprule
+Script & Purpose\\
+\midrule
+\code{clean\_reviews.py}, \code{converter.py} & raw file $\to$ official cleaned and flattened dataset; \code{data/cleaning\_report.json}\\
+\code{audit\_split.py} & split checks and counts (Table~\ref{tab:split})\\
+\code{run\_experiments.py}, \code{train\_models.py} & stages S1--S4\\
+\code{run\_evaluation.py} & stage S5: unified evaluation, bootstrap, five seeds\\
+\code{join\_context.py}, \code{run\_context\_experiments.py} & stage S6: reviewer and wine context\\
+\code{finetune\_transformer.py}, \code{run\_finetune\_experiments.py} & stage S7: transformer tuning, folds and stacking\\
+\code{report/make\_figures.py} & stage S8, all figures and Appendix A\\
+\code{DATA\_CARD.md} & collection, cleaning and split, with counts\\
+\bottomrule
+\end{tabular}
+
+\end{document}
